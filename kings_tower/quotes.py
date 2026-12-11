@@ -14,6 +14,7 @@ A missing credential or a failed stream keeps the last tape and reports OFFLINE.
 
 from __future__ import annotations
 
+import logging
 import sys
 import threading
 import time
@@ -21,6 +22,9 @@ from pathlib import Path
 
 from kings_tower.contract import pack_market, resolve
 from kings_tower.paths import read_config, valid_home
+from kings_tower import yahoo_feed
+
+log = logging.getLogger("kings_tower.quotes")
 
 _lock = threading.Lock()
 _cache = {"t": 0.0, "v": None}
@@ -81,6 +85,8 @@ def _stamp(spec: dict, last: float, prev, source: str, fresh: bool = False, deta
 
 def _prior_close(spec: dict, day: str):
     """17:00 ET settlement of this exact contract. None if that bar is missing."""
+    if yahoo_feed.blocked():
+        return None
     try:
         import pandas as pd
         from kings_call.data import minute_bars
@@ -100,51 +106,114 @@ def _prior_close(spec: dict, day: str):
         return None
 
 
+def _public_reason(exc: BaseException) -> str:
+    """A one-line reason with no token, header, or username in it."""
+    if isinstance(exc, yahoo_feed.YahooError):
+        return str(exc)
+    if type(exc).__name__ == "TastyError":
+        text = str(exc)
+        if "Bearer" in text or "secret" in text.lower():
+            return "tastytrade request failed"
+        if any(bit in text for bit in ("HTTP", "missing", "not in", "no quote", "no access_token", "disabled")):
+            return text
+        return "tastytrade request failed"
+    return type(exc).__name__
+
+
+def _number(value):
+    if value in (None, "", "NaN"):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _quote_symbols(day: str, spec: dict) -> list[str]:
+    """The front month, then the instrument's own symbol and streamer symbol."""
+    from kings_call import tasty as prices
+
+    symbols = [spec["tasty"]]
+    try:
+        found = prices.instrument(day)
+    except Exception as exc:
+        log.warning("tasty instrument: %s", _public_reason(exc))
+        return symbols
+    for key in ("symbol", "streamer-symbol"):
+        extra = found.get(key) if isinstance(found, dict) else None
+        if isinstance(extra, str) and extra and extra not in symbols:
+            symbols.append(extra)
+    return symbols
+
+
 def _tasty_nq(day: str, spec: dict):
     from kings_call import tasty as prices
 
     if not prices.enabled():
+        log.warning("tasty quote: credentials missing")
         return None
-    sym = spec["tasty"]
-    items = prices._get("/market-data/by-type", {"future": sym}).get("data", {}).get("items", [])
-    if not items:
-        return None
-    quote = items[0]
-    last = quote.get("last")
-    if last in (None, "", "NaN"):
-        last = quote.get("bid")
-    if last in (None, "", "NaN"):
-        return None
-    fresh = False
-    updated = quote.get("updated-at")
-    if updated:
+    last_reason = "empty payload"
+    for sym in _quote_symbols(day, spec):
         try:
-            import pandas as pd
-            age = (pd.Timestamp.now(tz="America/New_York") - pd.Timestamp(updated)).total_seconds()
-            fresh = 0 <= age <= 120
-        except Exception:
-            fresh = False
-    prev = _prior_close(spec, day)
-    return _stamp(spec, float(last), prev, "tastytrade", fresh, spec["label"])
+            payload = prices._get("/market-data/by-type", {"future": sym})
+        except Exception as exc:
+            last_reason = _public_reason(exc)
+            log.warning("tasty quote %s: %s", sym, last_reason)
+            continue
+        items = (payload.get("data") or {}).get("items") or []
+        if not items:
+            last_reason = "empty payload"
+            log.warning("tasty quote %s: empty payload", sym)
+            continue
+        quote = items[0]
+        last = None
+        used = ""
+        for field in ("last", "mark", "close", "prev-close", "bid", "ask"):
+            last = _number(quote.get(field))
+            if last is not None:
+                used = field
+                break
+        if last is None:
+            last_reason = "last missing"
+            log.warning("tasty quote %s: last missing", sym)
+            continue
+        if used != "last":
+            log.warning("tasty quote %s: last missing, used %s", sym, used)
+        fresh = False
+        updated = quote.get("updated-at")
+        if updated and used == "last":
+            try:
+                import pandas as pd
+                age = (pd.Timestamp.now(tz="America/New_York") - pd.Timestamp(updated)).total_seconds()
+                fresh = 0 <= age <= 120
+            except Exception:
+                fresh = False
+        prev = _prior_close(spec, day)
+        return _stamp(spec, last, prev, "tastytrade", fresh, spec["label"])
+    log.warning("tasty quote: %s", last_reason)
+    return None
+
+
+def _yahoo_bars(symbol: str, interval: str, span: str) -> list[dict]:
+    rows, _reason = yahoo_feed.chart(symbol, interval, span)
+    return rows
 
 
 def _yahoo_last(symbol: str):
-    import pandas as pd
-    from kings_call.data import minute_bars
-
-    end = pd.Timestamp.now(tz="America/New_York") + pd.Timedelta(days=1)
-    start = end - pd.Timedelta(days=3)
-    bars = minute_bars(symbol, start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"))
-    if bars is None or len(bars) == 0:
+    rows = _yahoo_bars(symbol, "1m", "5d")
+    if not rows:
         return None
-    last = float(bars.c.iloc[-1])
-    prev = float(bars.c.iloc[0])
-    return last, prev
+    return rows[-1]["c"], rows[0]["c"]
 
 
 def _yahoo_nq(day: str, spec: dict):
-    got = _yahoo_last(spec["yahoo"])
+    try:
+        got = _yahoo_last(spec["yahoo"])
+    except yahoo_feed.YahooError as exc:
+        log.warning("yahoo nq: %s", exc)
+        return None
     if got is None:
+        log.warning("yahoo nq: empty payload")
         return None
     last, _open = got
     prev = _prior_close(spec, day)
@@ -152,13 +221,16 @@ def _yahoo_nq(day: str, spec: dict):
 
 
 def _yahoo_vix():
-    from kings_call.data import daily_close
-
-    series = daily_close("^VIX", period="10d")
-    if series is None or len(series) == 0:
+    try:
+        rows = _yahoo_bars("^VIX", "1d", "1mo")
+    except yahoo_feed.YahooError as exc:
+        log.warning("yahoo vix: %s", exc)
         return None
-    last = float(series.iloc[-1])
-    prev = float(series.iloc[-2]) if len(series) > 1 else last
+    if len(rows) == 0:
+        log.warning("yahoo vix: empty payload")
+        return None
+    last = rows[-1]["c"]
+    prev = rows[-2]["c"] if len(rows) > 1 else last
     change, pct = _money_change(last, prev)
     return {
         "symbol": "VIX",
@@ -270,18 +342,11 @@ def _candles(day: str) -> tuple[list[dict], str, str]:
     except Exception:
         pass
     try:
-        import pandas as pd
-        from kings_call.data import minute_bars
-
-        end = pd.Timestamp(day) + pd.Timedelta(days=1)
-        start = pd.Timestamp(day) - pd.Timedelta(days=2)
-        frame = minute_bars(spec["yahoo"], start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"))
-        if frame is not None and len(frame):
-            rows = _rows(_five_minute(frame))
-            if rows:
-                return rows, "yahoo", spec["code"]
-    except Exception:
-        pass
+        bars = _yahoo_bars(spec["yahoo"], "1m", "5d")
+        if bars:
+            return bars[-78:], "yahoo", spec["code"]
+    except yahoo_feed.YahooError as exc:
+        log.warning("yahoo bars: %s", exc)
     return [], "offline", spec["code"]
 
 
@@ -296,6 +361,13 @@ def _refresh_tape(day: str) -> None:
             _tape["source"] = source
             _tape["t"] = time.time()
         _tape["busy"] = False
+    if rows:
+        saved = yahoo_feed.load_tape() or {}
+        saved["candles"] = rows
+        saved["candle_source"] = source
+        saved.setdefault("nq", {})
+        saved.setdefault("vix", {})
+        _remember_disk(saved)
 
 
 def price_touch(candles: list[dict], levels: dict | None, last: float | None) -> str | None:
@@ -348,21 +420,79 @@ def _paint_tape(value: dict, levels: dict | None) -> dict:
     return painted
 
 
+def _disk_value() -> dict | None:
+    saved = yahoo_feed.load_tape()
+    if not saved or not isinstance(saved.get("nq"), dict):
+        return None
+    value = {
+        "nq": dict(saved.get("nq") or {}),
+        "vix": dict(saved.get("vix") or _offline("VIX", "Offline")),
+        "candles": list(saved.get("candles") or []),
+        "candle_source": saved.get("candle_source") or "cache",
+        "status": "STALE",
+        "stale": True,
+    }
+    value["nq"]["source"] = value["nq"].get("source") or "cache"
+    return value
+
+
+def _remember_disk(payload: dict) -> None:
+    yahoo_feed.save_tape({
+        "nq": payload.get("nq") or {},
+        "vix": payload.get("vix") or {},
+        "candles": payload.get("candles") or [],
+        "candle_source": payload.get("candle_source") or "",
+        "saved_at": time.time(),
+    })
+
+
+def _remember(value: dict) -> None:
+    previous = yahoo_feed.load_tape() or {}
+    _remember_disk({
+        "nq": value.get("nq") or previous.get("nq") or {},
+        "vix": value.get("vix") or previous.get("vix") or {},
+        "candles": value.get("candles") or previous.get("candles") or [],
+        "candle_source": value.get("candle_source") or previous.get("candle_source") or "",
+    })
+
+
 def get_quotes(home: Path, max_age: float = 20.0, levels: dict | None = None) -> dict:
     now = time.time()
     cached = None
     forced_offline = False
     with _lock:
-        if _cache["v"] is not None and now - _cache["t"] < max_age:
+        if _cache["v"] is None:
+            disk = _disk_value()
+            if disk is not None:
+                _cache["v"] = disk
+                _cache["t"] = 0.0
+                if disk.get("candles"):
+                    _tape["rows"] = list(disk["candles"])
+                    _tape["source"] = disk.get("candle_source") or "cache"
+                    _tape["t"] = 0.0
+        if _cache["v"] is not None and now - _cache["t"] < max_age and not _cache["v"].get("stale"):
             cached = _cache["v"]
-        elif now < _backoff["until"] and _cache["v"] is not None:
-            cached = dict(_cache["v"])
-            cached["status"] = "OFFLINE"
-            forced_offline = True
+        elif now < _backoff["until"]:
+            if _cache["v"] is not None:
+                cached = dict(_cache["v"])
+                cached["stale"] = True
+                cached["status"] = "STALE" if (cached.get("nq") or {}).get("price") is not None else "OFFLINE"
+                forced_offline = True
+            else:
+                cached = {
+                    "nq": _offline("NQ", "Price feed offline"),
+                    "vix": _offline("VIX", "Offline"),
+                    "candles": list(_tape["rows"]),
+                    "candle_source": _tape["source"],
+                    "status": "STALE" if _tape["rows"] else "OFFLINE",
+                    "stale": bool(_tape["rows"]),
+                }
+                forced_offline = True
     if cached is not None:
         painted = _paint_tape(cached, levels)
         if forced_offline:
-            painted["status"] = "OFFLINE"
+            painted["status"] = cached["status"]
+            painted["stale"] = cached.get("stale", True)
         return painted
     box: dict = {}
 
@@ -394,8 +524,22 @@ def get_quotes(home: Path, max_age: float = 20.0, levels: dict | None = None) ->
             last = (value.get("nq") or {}).get("price")
             value["touch"] = price_touch(rows, levels, last)
             value["status"] = _status(value.get("nq") or {}, source)
+            value["stale"] = False
+            if value["status"] == "OFFLINE":
+                disk = _disk_value()
+                if disk is not None:
+                    if last is None and (disk.get("nq") or {}).get("price") is not None:
+                        value["nq"] = disk["nq"]
+                    if not value["candles"] and disk.get("candles"):
+                        value["candles"] = disk["candles"]
+                        value["candle_source"] = disk.get("candle_source") or "cache"
+                    vix = value.get("vix") or {}
+                    if vix.get("price") is None and (disk.get("vix") or {}).get("price") is not None:
+                        value["vix"] = disk["vix"]
+                    value["stale"] = True
+                    value["status"] = "STALE" if (value.get("nq") or {}).get("price") is not None else "OFFLINE"
             box["v"] = value
-            box["ok"] = value["status"] != "OFFLINE"
+            box["ok"] = value["status"] != "OFFLINE" or bool(value.get("candles"))
         except Exception:
             box["ok"] = False
 
@@ -408,12 +552,15 @@ def get_quotes(home: Path, max_age: float = 20.0, levels: dict | None = None) ->
             _backoff["until"] = 0.0
             _cache["t"] = time.time()
             _cache["v"] = box["v"]
+            if not box["v"].get("stale"):
+                _remember(box["v"])
             return box["v"]
         _backoff["n"] = min(_backoff["n"] + 1, 5)
         _backoff["until"] = time.time() + min(60.0, 5.0 * (2 ** (_backoff["n"] - 1)))
         if _cache["v"] is not None:
             stale = dict(_cache["v"])
-            stale["status"] = "OFFLINE"
+            stale["stale"] = True
+            stale["status"] = "STALE" if (stale.get("nq") or {}).get("price") is not None else "OFFLINE"
             return stale
     return {
         "nq": _offline("NQ", "Price feed offline"),

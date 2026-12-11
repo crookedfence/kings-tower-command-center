@@ -22,6 +22,19 @@ window.KT_WIDE = {
   bandX: 200,
   bandY: 0,
 };
+/* Desktop city. The approved 1280x720 photograph is the only skyline.
+   Past its edges the stage is a soft dark haze, not more buildings. */
+window.KT_CITY = {
+  src: "art/kt-scene-city-ext.webp",
+  w: 1840,
+  h: 1220,
+  padX: 280,
+  padY: 460,
+  focalX: 0,
+  focalY: 0,
+  focalW: 1280,
+  focalH: 720,
+};
 
 (function preload() {
   [1920, 2560, 3840].forEach((size) => {

@@ -259,30 +259,97 @@ def _audit(window, path: Path) -> None:
 
 
 def _prefer_webkit_gpu() -> None:
-    """Ask WebKitGTK to composite on the GPU. Older builds simply skip this."""
+    """Make the GTK web view follow the window, and keep its spare area dark.
+
+    A maximized Cinnamon window was leaving WebKit at the size it opened, so
+    the rest of the 3440 screen stayed the toolkit's white. The view is told
+    to fill, its background is the same night as the page, and every size
+    change pokes the page to lay out again.
+    """
     try:
         import gi
+        gi.require_version("Gtk", "3.0")
+        gi.require_version("Gdk", "3.0")
         gi.require_version("WebKit2", "4.1")
-        from gi.repository import WebKit2
+        from gi.repository import Gdk, GLib, Gtk, WebKit2
         from webview.platforms import gtk as gtk_backend
     except Exception:
         return
+    original = gtk_backend.BrowserView.__init__
+    if getattr(original, "_kt_fill", False):
+        return
     policy = getattr(WebKit2, "HardwareAccelerationPolicy", None)
     always = getattr(policy, "ALWAYS", None) if policy else None
-    if always is None:
-        return
-    original = gtk_backend.BrowserView.__init__
-    if getattr(original, "_kt_gpu", False):
-        return
+    dark = Gdk.RGBA()
+    dark.parse("#0a0a0a")
+
+    def prepare(self) -> None:
+        web = getattr(self, "webview", None)
+        window = getattr(self, "window", None)
+        if web is None or window is None:
+            return
+        if always is not None:
+            try:
+                web.get_settings().set_hardware_acceleration_policy(always)
+                web.set_zoom_level(1.0)
+            except Exception:
+                pass
+        try:
+            web.set_background_color(dark)
+        except Exception:
+            pass
+        provider = Gtk.CssProvider()
+        provider.load_from_data(b"window, scrolledwindow { background-color: #0a0a0a; }")
+        window.get_style_context().add_provider(provider, Gtk.STYLE_PROVIDER_PRIORITY_USER)
+        scrolled = window.get_child()
+        for widget in (scrolled, web):
+            if widget is None:
+                continue
+            widget.set_hexpand(True)
+            widget.set_vexpand(True)
+            widget.set_halign(Gtk.Align.FILL)
+            widget.set_valign(Gtk.Align.FILL)
+        state = {"w": 0, "h": 0, "busy": False}
+
+        def ping() -> bool:
+            try:
+                web.run_javascript("window.dispatchEvent(new Event('resize'));")
+            except Exception:
+                pass
+            return False
+
+        def sync(*_args) -> bool:
+            if state["busy"]:
+                return False
+            alloc = window.get_allocation()
+            width, height = int(alloc.width), int(alloc.height)
+            if width < 2 or height < 2 or (width == state["w"] and height == state["h"]):
+                return False
+            state["w"] = width
+            state["h"] = height
+            state["busy"] = True
+            # A size request makes WebKit adopt the new window. Releasing it
+            # on the next turn lets a later shrink follow the window again.
+            web.set_size_request(width, height)
+
+            def release() -> bool:
+                web.set_size_request(-1, -1)
+                web.queue_resize()
+                state["busy"] = False
+                ping()
+                return False
+
+            GLib.timeout_add(40, release)
+            return False
+
+        window.connect("size-allocate", sync)
+        window.connect("window-state-event", lambda *_args: GLib.idle_add(sync))
 
     def wrapped(self, *args, **kwargs):
         original(self, *args, **kwargs)
-        try:
-            self.webview.get_settings().set_hardware_acceleration_policy(always)
-            self.webview.set_zoom_level(1.0)
-        except Exception:
-            return
+        prepare(self)
 
+    wrapped._kt_fill = True
     wrapped._kt_gpu = True
     gtk_backend.BrowserView.__init__ = wrapped
 

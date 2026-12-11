@@ -49,7 +49,7 @@ That refreshes the program and the menu entry. Your King's Call folder and its `
 
 ## Background clock
 
-The plan, the 10:00 update, and the 4:30 grade run even when the window is closed. `install.sh` enables a systemd user service, `kings-tower-scheduler`, that starts at login. It calls King's Call's own plan, update, and grade jobs at 9:25 AM, 10:00 AM, and 4:30 PM Eastern, on trading days, using the folder in `~/.config/kings-tower/config.json`. Set `"contract": "NQZ6"` in that file to pin a month. `auto` stays on the expiring quarter until its expiry. Desktop alerts (a popup and a chime) are the next hook and are not wired yet.
+The plan, the 10:00 update, and the 4:30 grade run even when the window is closed. `install.sh` enables a systemd user service, `kings-tower-scheduler`, that starts at login. It calls King's Call's own plan, update, and grade jobs at 9:20 AM, 10:00 AM, and 4:30 PM Eastern, on trading days, using the folder in `~/.config/kings-tower/config.json`. Set `"contract": "NQZ6"` in that file to pin a month. `auto` stays on the expiring quarter until its expiry. Desktop alerts (a popup and a chime) are the next hook and are not wired yet.
 
 The window does not run those jobs. A lock file, `~/.config/kings-tower/scheduler.lock`, keeps a second Kings Tower clock from starting. If `kc.py serve --auto` is already running, this clock stays off and says so, so the day is not written twice. When a job finishes, King's Call posts a desktop notification, and the open window toasts it and pulses HQ.
 

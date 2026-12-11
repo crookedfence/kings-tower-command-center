@@ -7,7 +7,7 @@
   <div class="g4">
     <div class="card p4"><div class="sm dim">Call right</div><div class="num v">{{ (g|selectattr('call_correct')|list|length ~ ' / ' ~ g|length) if g else '—' }}</div><div class="xs muted mt1">graded days</div></div>
     <div class="card p4"><div class="sm dim">80%+ calls right</div><div class="num v">{{ (hi|selectattr('call_correct')|list|length ~ ' / ' ~ hi|length) if hi else '—' }}</div><div class="xs muted mt1">trust days</div></div>
-    <div class="card p4"><div class="sm dim">Sim P&amp;L</div><div class="num v {{ 'green' if sim >= 0 else 'red' }}">{{ usd(sim, 0) }}</div><div class="xs muted mt1">ladder size 1–3 MNQ, graded all out at TP1 (else original stop, else time exit), after costs</div></div>
+    <div class="card p4"><div class="sm dim">Sim P&amp;L</div><div class="num v {{ 'green' if sim >= 0 else 'red' }}">{{ usd(sim, 0) }}</div><div class="xs muted mt1">ladder size 1–2 MNQ, graded all out at TP1 (else original stop, else the 12:00 ET exit), after costs</div></div>
     <div class="card p4"><div class="sm dim">Practice P&amp;L</div><div class="num v">{{ usd(prac_sum, 0) if prac else '—' }}</div><div class="xs muted mt1">{{ (prac|length ~ ' trades logged') if prac else 'none logged yet' }}</div></div>
   </div>
   <p class="sm dim" style="margin-top:12px">Baselines, same {{ g|length }} days: nearer-level rule right <span class="num" style="color:var(--ink)">{{ near|selectattr('nearer_correct')|list|length }} / {{ near|length }}</span> · random-direction sim P&amp;L <span class="num {{ 'green' if rnd_sum >= 0 else 'red' }}">{{ usd(rnd_sum, 0) if rnd else '—' }}</span> <span class="muted">(50/50 expected value, same plan rules and size)</span></p>

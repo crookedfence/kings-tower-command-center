@@ -51,6 +51,14 @@ def _ignore_mask(width: int, height: int, info: dict, scale: float) -> np.ndarra
     _poly(draw, info.get("poly") or [], scale, 0)
     for quad in info.get("quads") or []:
         _poly(draw, quad, scale, 0)
+    loop = info.get("loop") or {}
+    if loop.get("w") and loop.get("h"):
+        pad = max(6, int(round(10 * scale)))
+        x = int(round(loop["x"] * scale)) - pad
+        y = int(round(loop["y"] * scale)) - pad
+        w = int(round(loop["w"] * scale)) + pad * 2
+        h = int(round(loop["h"] * scale)) + pad * 2
+        draw.rectangle((x, y, x + w, y + h), fill=0)
     # The matte crop can be a little larger than the silhouette. Keep the
     # silhouette as the only free region, then grow it for the feather.
     ignore = Image.eval(mask, lambda v: 255 if v == 0 else 0)
@@ -136,29 +144,54 @@ def _cover_score(shot: Image.Image, banner: dict, info: dict) -> tuple[float, fl
     return _score(src, recon, keep)
 
 
+def _seam(shot: np.ndarray, plate: np.ndarray, info: dict, scale: float) -> float:
+    """Mean difference in a ring just outside the feathered loop rect."""
+    loop = info.get("loop") or {}
+    if not loop.get("w"):
+        return 0.0
+    height, width = shot.shape[:2]
+    x0 = int(round(loop["x"] * scale))
+    y0 = int(round(loop["y"] * scale))
+    x1 = int(round((loop["x"] + loop["w"]) * scale))
+    y1 = int(round((loop["y"] + loop["h"]) * scale))
+    ring = max(4, int(round(8 * scale)))
+    ys, xs = np.mgrid[0:height, 0:width]
+    inside = (xs >= x0) & (xs < x1) & (ys >= y0) & (ys < y1)
+    near = (xs >= x0 - ring) & (xs < x1 + ring) & (ys >= y0 - ring) & (ys < y1 + ring)
+    keep = near & ~inside
+    if keep.sum() < 20:
+        return 0.0
+    delta = np.abs(shot.astype(np.int16) - plate).mean(axis=2)
+    return float(delta[keep].mean())
+
+
 def _check_info(info: dict, shot: Image.Image, label: str) -> list[str]:
     errors = []
-    if info.get("canvasCount") != 1:
-        errors.append(f"{label}: expected one robot canvas, found {info.get('canvasCount')}")
-    if info.get("videoCount") != 1:
-        errors.append(f"{label}: expected one robot video, found {info.get('videoCount')}")
-    if not info.get("videoHidden"):
-        errors.append(f"{label}: the clip video is visible")
+    if info.get("canvasCount"):
+        errors.append(f"{label}: sprite canvas is present ({info.get('canvasCount')})")
+    if info.get("videoCount") != 2:
+        errors.append(f"{label}: expected two loop videos, found {info.get('videoCount')}")
     if info.get("stacked"):
-        robot = info.get("robot") or {}
-        if robot.get("w", 0) > 2 and robot.get("h", 0) > 2:
-            errors.append(f"{label}: robot canvas is on screen in the stacked phone room")
         mean, worst = _cover_score(shot, info.get("banner") or {}, info)
         print(f"{label} banner mean {mean:.2f} worst {worst:.2f}", flush=True)
         if mean > MEAN_LIMIT or worst > BLOCK_LIMIT:
             errors.append(f"{label}: banner differs from the plate (mean {mean:.1f}, block {worst:.1f})")
         return errors
-    plate_box = info.get("plate") or {}
-    robot_box = info.get("robot") or {}
-    for key in ("x", "y", "w", "h"):
-        if abs(float(plate_box.get(key, 0)) - float(robot_box.get(key, 0))) > 2:
-            errors.append(f"{label}: robot layer is not on the plate ({key})")
-            break
+    fit = info["fit"]
+    loop = info.get("loop") or {}
+    box = info.get("loopBox") or {}
+    if loop.get("w") and fit.get("w"):
+        scale_px = float(fit["w"]) / 1280.0
+        expect = {
+            "x": float(fit["x"]) + float(loop["x"]) * scale_px,
+            "y": float(fit["y"]) + float(loop["y"]) * scale_px,
+            "w": float(loop["w"]) * scale_px,
+            "h": float(loop["h"]) * scale_px,
+        }
+        for key, value in expect.items():
+            if abs(float(box.get(key, 0)) - value) > 6:
+                errors.append(f"{label}: loop is not on its crop ({key})")
+                break
     fit = info["fit"]
     x0, y0 = int(round(fit["x"])), int(round(fit["y"]))
     fw, fh = int(round(fit["w"])), int(round(fit["h"]))
@@ -169,10 +202,14 @@ def _check_info(info: dict, shot: Image.Image, label: str) -> list[str]:
     scale = fw / 1280.0
     keep = _ignore_mask(fw, fh, info, scale)
     plate = _plate_for(info["key"], fw, fh)
-    mean, worst = _score(np.asarray(crop), plate, keep)
-    print(f"{label} plate mean {mean:.2f} worst {worst:.2f}", flush=True)
+    pixels = np.asarray(crop)
+    mean, worst = _score(pixels, plate, keep)
+    seam = _seam(pixels, plate, info, scale)
+    print(f"{label} plate mean {mean:.2f} worst {worst:.2f} seam {seam:.2f}", flush=True)
     if mean > MEAN_LIMIT or worst > BLOCK_LIMIT:
-        errors.append(f"{label}: room differs from the plate outside the robot (mean {mean:.1f}, block {worst:.1f})")
+        errors.append(f"{label}: room differs from the plate outside the loop (mean {mean:.1f}, block {worst:.1f})")
+    if seam > 18:
+        errors.append(f"{label}: loop edge shows a seam ({seam:.1f})")
     return errors
 
 

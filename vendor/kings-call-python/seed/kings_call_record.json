@@ -1293,20 +1293,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 27,847.75 with the same 152-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
    "created_at": "2026-11-24T21:33:38-05:00",
    "locked_at": "2026-11-24T21:33:38-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 918.0,
+   "size_mnq": 2,
+   "risk_total_usd": 612.0,
    "reward_per_mnq": 89.5,
-   "reward_total_usd": 268.5,
+   "reward_total_usd": 179.0,
    "t2_level": 28600.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-12",
@@ -1322,20 +1322,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 28,368.75 with the same 127-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
    "created_at": "2026-11-24T21:33:38-05:00",
    "locked_at": "2026-11-24T21:33:38-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 771.0,
+   "size_mnq": 2,
+   "risk_total_usd": 514.0,
    "reward_per_mnq": 97.0,
-   "reward_total_usd": 291.0,
+   "reward_total_usd": 194.0,
    "t2_level": 27800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-13",
@@ -1351,20 +1351,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 28,243.25 with the same 133-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
    "created_at": "2026-11-24T21:33:39-05:00",
    "locked_at": "2026-11-24T21:33:39-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 805.5,
+   "size_mnq": 2,
+   "risk_total_usd": 537.0,
    "reward_per_mnq": 299.5,
-   "reward_total_usd": 898.5,
+   "reward_total_usd": 599.0,
    "t2_level": 28800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-16",
@@ -1380,7 +1380,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 28,279.25 with the same 167-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1393,7 +1393,7 @@
    "t2_level": 27316.25,
    "t2_source": "week",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-17",
@@ -1409,20 +1409,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 27,085.0 with the same 150-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
    "created_at": "2026-11-24T21:33:40-05:00",
    "locked_at": "2026-11-24T21:33:40-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 906.0,
+   "size_mnq": 2,
+   "risk_total_usd": 604.0,
    "reward_per_mnq": 255.5,
-   "reward_total_usd": 766.5,
+   "reward_total_usd": 511.0,
    "t2_level": 27700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-18",
@@ -1438,7 +1438,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,609.75 with the same 170-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1451,7 +1451,7 @@
    "t2_level": 26900.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-19",
@@ -1467,7 +1467,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 27,169.0 with the same 181-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1480,7 +1480,7 @@
    "t2_level": 28100.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-20",
@@ -1496,7 +1496,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 26,603.5 with the same 189-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1509,7 +1509,7 @@
    "t2_level": 25700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-23",
@@ -1525,7 +1525,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 1,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 25,462.0 with the same 270-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1538,7 +1538,7 @@
    "t2_level": 27300.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation. Overnight extreme after 9:00 leans stall.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-24",
@@ -1554,7 +1554,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,036.0 with the same 216-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1567,7 +1567,7 @@
    "t2_level": 25800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-25",
@@ -1583,7 +1583,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 26,350.75 with the same 217-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1596,7 +1596,7 @@
    "t2_level": 25100.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation. Overnight extreme after 9:00 leans stall.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-25",
@@ -1612,7 +1612,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 26,350.75 with the same 217-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; TP2 run = median run-past 0.427 x ER",
    "label": "PAPER ONLY - no proven edge after costs",
@@ -1625,7 +1625,7 @@
    "t2_level": 25100.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation. Overnight extreme after 9:00 leans stall.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-26",
@@ -1641,7 +1641,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 25,997.5 with the same 174-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
@@ -1654,7 +1654,7 @@
    "t2_level": 26700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-27",
@@ -1670,7 +1670,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:31 market buy 1 MNQ if ONH was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 26,219.0 with the same 190-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
@@ -1683,7 +1683,7 @@
    "t2_level": 27100.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-27",
@@ -1699,7 +1699,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 26,219.0 with the same 190-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
@@ -1712,7 +1712,7 @@
    "t2_level": 27100.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically). Inverted VIX curve leans continuation.",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-30",
@@ -1728,20 +1728,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:31 market buy 1 MNQ if ONH was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 26,782.75 with the same 154-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-01T11:01:10-05:00",
    "locked_at": "2026-12-01T11:01:10-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 934.5,
+   "size_mnq": 2,
+   "risk_total_usd": 623.0,
    "reward_per_mnq": 338.5,
-   "reward_total_usd": 1015.5,
+   "reward_total_usd": 677.0,
    "t2_level": 27400.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-11-30",
@@ -1757,20 +1757,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,166.25 with the same 154-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-11-30T09:15:00-05:00",
    "locked_at": "2026-11-30T09:15:00-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 934.5,
+   "size_mnq": 2,
+   "risk_total_usd": 623.0,
    "reward_per_mnq": 269.5,
-   "reward_total_usd": 808.5,
+   "reward_total_usd": 539.0,
    "t2_level": 26600.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-01",
@@ -1786,20 +1786,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,421.75 with the same 150-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-01T11:01:10-05:00",
    "locked_at": "2026-12-01T11:01:10-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 904.5,
+   "size_mnq": 2,
+   "risk_total_usd": 603.0,
    "reward_per_mnq": 362.5,
-   "reward_total_usd": 1087.5,
+   "reward_total_usd": 725.0,
    "t2_level": 26800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-01",
@@ -1815,20 +1815,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,421.75 with the same 150-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-01T09:15:00-05:00",
    "locked_at": "2026-12-01T09:15:00-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 904.5,
+   "size_mnq": 2,
+   "risk_total_usd": 603.0,
    "reward_per_mnq": 305.5,
-   "reward_total_usd": 916.5,
+   "reward_total_usd": 611.0,
    "t2_level": 26800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-02",
@@ -1844,20 +1844,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,544.25 with the same 135-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-02T10:28:14-05:00",
    "locked_at": "2026-12-02T10:28:14-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 817.5,
+   "size_mnq": 2,
+   "risk_total_usd": 545.0,
    "reward_per_mnq": 297.0,
-   "reward_total_usd": 891.0,
+   "reward_total_usd": 594.0,
    "t2_level": 27000.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-02",
@@ -1873,20 +1873,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market buy at the open if ONH is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONH; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONL 27,233.75 with the same 135-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-02T09:16:40-05:00",
    "locked_at": "2026-12-02T09:16:40-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 817.5,
+   "size_mnq": 2,
+   "risk_total_usd": 545.0,
    "reward_per_mnq": 167.5,
-   "reward_total_usd": 502.5,
+   "reward_total_usd": 335.0,
    "t2_level": 27700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-03",
@@ -1902,20 +1902,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,610.75 with the same 160-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-03T11:12:51-05:00",
    "locked_at": "2026-12-03T11:12:51-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 970.5,
+   "size_mnq": 2,
+   "risk_total_usd": 647.0,
    "reward_per_mnq": 574.5,
-   "reward_total_usd": 1723.5,
+   "reward_total_usd": 1149.0,
    "t2_level": 26800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-03",
@@ -1931,20 +1931,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,610.75 with the same 160-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-03T09:20:40-05:00",
    "locked_at": "2026-12-03T09:20:40-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 970.5,
+   "size_mnq": 2,
+   "risk_total_usd": 647.0,
    "reward_per_mnq": 543.5,
-   "reward_total_usd": 1630.5,
+   "reward_total_usd": 1087.0,
    "t2_level": 26800.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-04",
@@ -1960,7 +1960,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,737.0 with the same 176-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
@@ -1973,7 +1973,7 @@
    "t2_level": 26700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-04",
@@ -1989,7 +1989,7 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 2,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,737.0 with the same 176-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
@@ -2002,7 +2002,7 @@
    "t2_level": 26700.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-07",
@@ -2018,20 +2018,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:31 market sell 1 MNQ if ONL was not tagged in the 9:30 bar; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,120.0 with the same 164-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-07T12:17:58-05:00",
    "locked_at": "2026-12-07T12:17:58-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 988.5,
+   "size_mnq": 2,
+   "risk_total_usd": 659.0,
    "reward_per_mnq": 34.0,
-   "reward_total_usd": 102.0,
+   "reward_total_usd": 68.0,
    "t2_level": 26300.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   },
   {
    "date": "2026-12-07",
@@ -2047,20 +2047,20 @@
    "dll_usd": 1000.0,
    "losses_to_dll": 3,
    "trigger": "9:30 market sell at the open if ONL is not already traded through; skip if under 10 pts away",
-   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at the close. T2 is shown as a reference level only. Size: 3 MNQ if risk fits $1,000, else 2, else 1, else stand aside.",
+   "management": "All contracts out at TP1 (1 tick inside ONL; fills when price trades through). The original stop stays fixed until TP1 fills or the stop is hit; otherwise flat at 12:00 ET. T2 is shown as a reference level only. Size: 2 MNQ if 2 x risk fits $1,000, else 1, else stand aside. Capped at 2.",
    "when_wrong": "If stopped before 11:00: stand aside, or flip toward ONH 27,120.0 with the same 164-pt stop. Two losses = done for the day.",
    "basis": "stop = 90th pct adverse move before the tag (2022-25, n=728) 0.301 x ER; 2nd target = 0.427 x ER snapped to the nearest 100 (next 100 out if under 20 pts past); prior-week RTH extreme if 0.20-0.50 x ER past",
    "label": "",
    "created_at": "2026-12-07T09:17:46-05:00",
    "locked_at": "2026-12-07T09:17:46-05:00",
-   "size_mnq": 3,
-   "risk_total_usd": 988.5,
+   "size_mnq": 2,
+   "risk_total_usd": 659.0,
    "reward_per_mnq": 114.5,
-   "reward_total_usd": 343.5,
+   "reward_total_usd": 229.0,
    "t2_level": 26300.0,
    "t2_source": "round100",
    "t2_read": "T2 is ~a coin flip (49% by close historically).",
-   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at the close. T2 is a reference level only and is not graded."
+   "t2_stop_plan": "Stop stays at the original level until TP1 fills (all out) or the stop is hit; otherwise flat at 12:00 ET. T2 is a reference level only and is not graded."
   }
  ],
  "journal": [
@@ -2091,7 +2091,7 @@
    "practice_pnl_usd": 883.0,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:31 (no 9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:31 (no 9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:11-05:00",
    "updated_at": "2026-12-02T16:44:11-05:00",
    "sim_opp_e1a_usd": -433.5,
@@ -2103,7 +2103,8 @@
    "sim_rand_usd": 54.5,
    "graded_version": "open",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-11",
@@ -2132,19 +2133,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:28-05:00",
    "updated_at": "2026-12-02T16:43:28-05:00",
    "sim_opp_e1a_usd": -306.0,
    "sim_opp_e1b_usd": -306.0,
    "sim_rand_e1a_usd": -100.75,
    "sim_rand_e1b_usd": -100.75,
-   "sim_size": 3,
-   "sim_usd": 313.5,
+   "sim_size": 2,
+   "sim_usd": 209.0,
    "sim_rand_usd": -302.25,
    "graded_version": "premarket",
    "t2_hit": 1,
-   "t2_hit_time": "11:53"
+   "t2_hit_time": "11:53",
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-12",
@@ -2173,19 +2175,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:29-05:00",
    "updated_at": "2026-12-02T16:43:29-05:00",
    "sim_opp_e1a_usd": 607.0,
    "sim_opp_e1b_usd": 607.0,
    "sim_rand_e1a_usd": 175.0,
    "sim_rand_e1b_usd": 175.0,
-   "sim_size": 3,
-   "sim_usd": -771.0,
+   "sim_size": 2,
+   "sim_usd": -514.0,
    "sim_rand_usd": 525.0,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-13",
@@ -2214,19 +2217,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:31-05:00",
    "updated_at": "2026-12-02T16:43:31-05:00",
    "sim_opp_e1a_usd": 292.0,
    "sim_opp_e1b_usd": 292.0,
    "sim_rand_e1a_usd": 11.75,
    "sim_rand_e1b_usd": 11.75,
-   "sim_size": 3,
-   "sim_usd": -805.5,
+   "sim_size": 2,
+   "sim_usd": -537.0,
    "sim_rand_usd": 35.25,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-16",
@@ -2255,7 +2259,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:32-05:00",
    "updated_at": "2026-12-02T16:43:32-05:00",
    "sim_opp_e1a_usd": -337.0,
@@ -2267,7 +2271,8 @@
    "sim_rand_usd": -111.0,
    "graded_version": "premarket",
    "t2_hit": 1,
-   "t2_hit_time": "13:28"
+   "t2_hit_time": "13:28",
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-17",
@@ -2296,19 +2301,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:34-05:00",
    "updated_at": "2026-12-02T16:43:34-05:00",
    "sim_opp_e1a_usd": 503.5,
    "sim_opp_e1b_usd": 503.5,
    "sim_rand_e1a_usd": 100.75,
    "sim_rand_e1b_usd": 100.75,
-   "sim_size": 3,
-   "sim_usd": -906.0,
+   "sim_size": 2,
+   "sim_usd": -604.0,
    "sim_rand_usd": 302.25,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-18",
@@ -2337,7 +2343,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:36-05:00",
    "updated_at": "2026-12-02T16:43:36-05:00",
    "sim_opp_e1a_usd": -341.5,
@@ -2349,7 +2355,8 @@
    "sim_rand_usd": -26.5,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-19",
@@ -2378,7 +2385,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:37-05:00",
    "updated_at": "2026-12-02T16:43:37-05:00",
    "sim_opp_e1a_usd": 992.0,
@@ -2390,7 +2397,8 @@
    "sim_rand_usd": 1318.0,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-20",
@@ -2419,7 +2427,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:43:39-05:00",
    "updated_at": "2026-12-02T16:43:39-05:00",
    "sim_opp_e1a_usd": -381.0,
@@ -2431,7 +2439,8 @@
    "sim_rand_usd": 258.5,
    "graded_version": "premarket",
    "t2_hit": 1,
-   "t2_hit_time": "11:40"
+   "t2_hit_time": "11:40",
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-23",
@@ -2460,7 +2469,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:09-05:00",
    "updated_at": "2026-12-02T16:44:09-05:00",
    "sim_opp_e1a_usd": 20.5,
@@ -2472,7 +2481,8 @@
    "sim_rand_usd": 59.0,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-25",
@@ -2501,7 +2511,7 @@
    "practice_pnl_usd": 1048.5,
    "practice_notes": "Followed ONL plan, let all 3 run",
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:13-05:00",
    "updated_at": "2026-12-02T16:44:13-05:00",
    "sim_opp_e1a_usd": -436.5,
@@ -2513,7 +2523,8 @@
    "sim_rand_usd": -408.5,
    "graded_version": "premarket",
    "t2_hit": 1,
-   "t2_hit_time": "09:43"
+   "t2_hit_time": "09:43",
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-26",
@@ -2542,7 +2553,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "Databento GLBX.MDP3 NQ.v.0 1m (cost $0.0084 for Nov 26-27) \u00b7 fill 9:30 open (9:15 plan locked by 9:25); CME Globex halt 13:00 ET, last bar 12:59",
+   "bars_source": "Databento GLBX.MDP3 NQ.v.0 1m (cost $0.0084 for Nov 26-27) \u00b7 fill 9:30 open (9:15 plan locked by 9:20); CME Globex halt 13:00 ET, last bar 12:59 \u00b7 estimated: no bars, noon exit not re-run",
    "graded_at": "2026-12-02T16:45:21-05:00",
    "updated_at": "2026-12-02T16:45:21-05:00",
    "sim_opp_e1a_usd": -51.5,
@@ -2554,7 +2565,8 @@
    "sim_rand_usd": -5.0,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "estimated"
   },
   {
    "date": "2026-11-27",
@@ -2583,7 +2595,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "Databento GLBX.MDP3 NQ.v.0 1m (cost $0.0084 for Nov 26-27) \u00b7 half day, 13:15 close \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "Databento GLBX.MDP3 NQ.v.0 1m (cost $0.0084 for Nov 26-27) \u00b7 half day, 13:15 close \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:45:21-05:00",
    "updated_at": "2026-12-02T16:45:21-05:00",
    "sim_opp_e1a_usd": 719.0,
@@ -2595,7 +2607,8 @@
    "sim_rand_usd": 336.5,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-11-30",
@@ -2615,8 +2628,8 @@
    "nearer_correct": 0,
    "sim_e1a_result": "time exit 11:59",
    "sim_e1a_usd": -126.0,
-   "sim_e1b_result": "stop 12:51",
-   "sim_e1b_usd": -311.5,
+   "sim_e1b_result": "time exit 11:59",
+   "sim_e1b_usd": -126.0,
    "practice_side": null,
    "practice_entry": null,
    "practice_exit": null,
@@ -2624,19 +2637,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:18-05:00",
    "updated_at": "2026-12-02T16:44:18-05:00",
    "sim_opp_e1a_usd": 121.0,
    "sim_opp_e1b_usd": 338.5,
    "sim_rand_e1a_usd": -2.5,
    "sim_rand_e1b_usd": 13.5,
-   "sim_size": 3,
-   "sim_usd": -934.5,
+   "sim_size": 2,
+   "sim_usd": -252.0,
    "sim_rand_usd": 40.5,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-12-01",
@@ -2665,19 +2679,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:20-05:00",
    "updated_at": "2026-12-02T16:44:20-05:00",
    "sim_opp_e1a_usd": 402.5,
    "sim_opp_e1b_usd": 402.5,
    "sim_rand_e1a_usd": 50.5,
    "sim_rand_e1b_usd": 50.5,
-   "sim_size": 3,
-   "sim_usd": -904.5,
+   "sim_size": 2,
+   "sim_usd": -603.0,
    "sim_rand_usd": 151.5,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-12-02",
@@ -2706,19 +2721,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-02T16:44:22-05:00",
    "updated_at": "2026-12-02T16:44:22-05:00",
    "sim_opp_e1a_usd": -272.5,
    "sim_opp_e1b_usd": -272.5,
    "sim_rand_e1a_usd": 23.25,
    "sim_rand_e1b_usd": 23.25,
-   "sim_size": 3,
-   "sim_usd": 957.0,
+   "sim_size": 2,
+   "sim_usd": 638.0,
    "sim_rand_usd": 69.75,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-12-03",
@@ -2747,19 +2763,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-03T16:27:21-05:00",
    "updated_at": "2026-12-03T16:27:21-05:00",
    "sim_opp_e1a_usd": 618.0,
    "sim_opp_e1b_usd": 618.0,
    "sim_rand_e1a_usd": 147.25,
    "sim_rand_e1b_usd": 147.25,
-   "sim_size": 3,
-   "sim_usd": -970.5,
+   "sim_size": 2,
+   "sim_usd": -647.0,
    "sim_rand_usd": 441.75,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-12-04",
@@ -2788,7 +2805,7 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-04T16:27:41-05:00",
    "updated_at": "2026-12-04T16:27:41-05:00",
    "sim_opp_e1a_usd": -355.0,
@@ -2800,7 +2817,8 @@
    "sim_rand_usd": 134.5,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   },
   {
    "date": "2026-12-07",
@@ -2829,19 +2847,20 @@
    "practice_pnl_usd": null,
    "practice_notes": null,
    "source": "live",
-   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:25)",
+   "bars_source": "yfinance NQZ26.CME 1m (bad bars filtered) \u00b7 fill 9:30 open (9:15 plan locked by 9:20)",
    "graded_at": "2026-12-07T16:27:00-05:00",
    "updated_at": "2026-12-07T16:27:00-05:00",
    "sim_opp_e1a_usd": -329.5,
    "sim_opp_e1b_usd": -329.5,
    "sim_rand_e1a_usd": -147.75,
    "sim_rand_e1b_usd": -147.75,
-   "sim_size": 3,
-   "sim_usd": 102.0,
+   "sim_size": 2,
+   "sim_usd": 68.0,
    "sim_rand_usd": -443.25,
    "graded_version": "premarket",
    "t2_hit": 0,
-   "t2_hit_time": null
+   "t2_hit_time": null,
+   "regrade": "replayed"
   }
  ]
 }

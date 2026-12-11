@@ -242,7 +242,7 @@ def _scanner(plan_pre, plan_open, levels, journal) -> list[dict]:
         side = "Long" if shown.get("side") == "long" else "Short" if shown.get("side") == "short" else "—"
         level = shown.get("target_level") or "—"
         lines.append({
-            "t": "09:25",
+            "t": "09:20",
             "text": (
                 f"Setup forming. First touch {level}. {side}. "
                 f"Entry {points(shown.get('entry')) or '—'}, "

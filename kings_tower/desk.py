@@ -138,7 +138,7 @@ def _stages(bots: list[dict]) -> list[dict]:
     grade = call.get("has_grade")
     update = call.get("has_update")
     sim = money(call.get("today_pnl"))
-    plan_toast = f"The Call · 9:25 plan · {signal}"
+    plan_toast = f"The Call · 9:20 plan · {signal}"
     if plan.get("entry") is not None:
         plan_toast += f" · entry {plan['entry']:,.2f}" if isinstance(plan.get("entry"), (int, float)) else ""
     stages = [
@@ -154,7 +154,7 @@ def _stages(bots: list[dict]) -> list[dict]:
         },
         {
             "id": "plan",
-            "clock": "9:25 AM ET",
+            "clock": "9:20 AM ET",
             "toast": plan_toast,
             "banner": False,
             "beams": {"hq": True, "the_call": True},

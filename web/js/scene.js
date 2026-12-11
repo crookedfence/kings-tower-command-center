@@ -326,8 +326,30 @@ const KTScene = {
   select() {
     this._setHover(null, null);
     this.zoomed = null;
+    this._focus = null;
     if (this.back) this.back.hidden = true;
     this._place(false);
+  },
+
+  focusTower(id, zoomIn) {
+    if (!this.frame || this.tx == null) return;
+    const spec = this._spec(id);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const z = zoomIn && !reduced ? 1.08 : 1;
+    const tip = spec ? this.tipOf(spec.key) : [ART_W / 2, ART_H / 2];
+    const tx = this.tx + tip[0] * this.s * (1 - z);
+    const ty = this.ty + tip[1] * this.s * (1 - z);
+    this._focus = zoomIn ? id : null;
+    const ease = reduced ? "none" : "transform 520ms cubic-bezier(0.42, 0, 0.58, 1)";
+    this.frame.style.willChange = "transform";
+    this.frame.style.transition = ease;
+    this.frame.style.transform = "translate(" + Math.round(tx) + "px," + Math.round(ty) + "px) scale(" + (this.s * z).toFixed(4) + ")";
+    if (this.labels) {
+      this.labels.style.willChange = "transform";
+      this.labels.style.transition = ease;
+      this.labels.style.transformOrigin = this.tx + "px " + this.ty + "px";
+      this.labels.style.transform = "translate(" + Math.round(tx - this.tx) + "px," + Math.round(ty - this.ty) + "px) scale(" + z + ")";
+    }
   },
 
   reset() {
@@ -590,6 +612,28 @@ const KTScene = {
     return sw > 0 && sw <= 600 && sh > sw;
   },
 
+  _fitCity(sw, sh, city) {
+    const focalW = city.focalW;
+    const focalH = city.focalH;
+    const s = Math.min(sw / focalW, sh / focalH);
+    const vw = sw / s;
+    const vh = sh / s;
+    const plateL = -city.padX;
+    const plateT = -city.padY;
+    let winL = city.focalX + (focalW - vw) / 2;
+    const extraY = Math.max(0, vh - focalH);
+    // Spare height sits above the towers, in the sky, so the floor of the
+    // picture stays on the bottom of the stage.
+    let winT = city.focalY - extraY;
+    const maxL = plateL + city.w - vw;
+    const maxT = plateT + city.h - vh;
+    if (winL < plateL) winL = plateL;
+    if (winL > maxL) winL = maxL;
+    if (winT < plateT) winT = plateT;
+    if (winT > maxT) winT = maxT;
+    return { s: s, tx: -winL * s, ty: -winT * s };
+  },
+
   _place(animate) {
     if (!this.root || !this.frame) return;
     const sw = this.root.clientWidth || 800;
@@ -597,8 +641,9 @@ const KTScene = {
     const rect = this.root.getBoundingClientRect();
     this.box = { left: rect.left, top: rect.top };
     const phone = this._phoneCity();
-    const wider = sw / Math.max(sh, 1) > ART_W / ART_H + 0.02;
-    this.root.classList.toggle("wide-city", !!(wider && !phone && window.KT_WIDE));
+    const city = !phone && window.KT_CITY && window.KT_CITY.w ? window.KT_CITY : null;
+    this.root.classList.toggle("city-ext", !!city);
+    this.root.classList.toggle("phone-city", phone);
     let s = Math.min(sw / ART_W, sh / ART_H);
     let tx = (sw - ART_W * s) / 2;
     let ty = (sh - ART_H * s) / 2;
@@ -613,6 +658,11 @@ const KTScene = {
       const mass = (base - roof) * s;
       const top = Math.max(8, (sh - mass) * 0.34);
       ty = top - roof * s;
+    } else if (city) {
+      const placed = this._fitCity(sw, sh, city);
+      s = placed.s;
+      tx = placed.tx;
+      ty = placed.ty;
     }
     tx = Math.round(tx);
     ty = Math.round(ty);
@@ -621,17 +671,31 @@ const KTScene = {
     this.s = s;
     const art = this.frame.querySelector(".scene-art");
     const need = Math.max(sw, ART_W * s) * (window.devicePixelRatio || 1);
-    const want = window.ktPlate ? ktPlate("city", need) : "art/kt-scene-spires.jpg";
+    const want = city ? city.src : (window.ktPlate ? ktPlate("city", need) : "art/kt-scene-spires.jpg");
     if (art && art.getAttribute("src") !== want) {
       art.onerror = () => { art.onerror = null; art.src = "art/kt-scene-spires.jpg"; };
       art.setAttribute("src", want);
     }
-    this._placeBackdrop(sw, sh, tx, ty, s, want);
+    if (city && art) {
+      art.style.left = (-city.padX) + "px";
+      art.style.top = (-city.padY) + "px";
+      art.style.width = city.w + "px";
+      art.style.height = city.h + "px";
+    }
+    if (city) {
+      if (this.backdrop) this.backdrop.style.display = "none";
+    } else {
+      if (this.backdrop) this.backdrop.style.display = "";
+      this._placeBackdrop(sw, sh, tx, ty, s, want);
+    }
     const labelPx = phone ? 11 : (s < 0.9 ? Math.round(Math.min(16, Math.max(13, 10 / Math.max(s, 0.3)))) : 13);
     this.root.style.setProperty("--lbl", labelPx + "px");
-    this.root.classList.toggle("phone-city", phone);
     this.frame.style.transition = "none";
     this.frame.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s.toFixed(4) + ")";
+    if (this.labels) {
+      this.labels.style.transition = "none";
+      this.labels.style.transform = "none";
+    }
     this._layoutLabels();
     this.root.classList.toggle("low-gfx", !!this.low);
   },

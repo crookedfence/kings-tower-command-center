@@ -86,7 +86,7 @@ The chart needs no internet for the library (it is in `static/vendor/`). Its can
 - **Entry:** 9:15 plan = market at the 9:30 open. Skip if the level has already traded through or is under 10 pts away. 9:30 call = 9:31 open.
 - **Stop:** 90th-percentile adverse move × expected range (about 0.30 × ER), placed from your fill, never tightened.
 - **TP1:** 1 tick inside the called level, all contracts out. **T2:** reference only (0.427 × ER snapped to the nearest 100, or the prior-week extreme).
-- **Size ladder:** 3 MNQ if 3 × risk ≤ $1,000, else 2, else 1, else stand aside.
+- **Size ladder:** 2 MNQ if 2 × risk ≤ $1,000, else 1, else stand aside. Capped at 2 MNQ.
 - **If wrong:** stopped before 11:00 means stand aside, or flip with the same stop. Two losses means you're done for the day.
 - **Sim:** 1 tick of slippage, $1.50 per MNQ round turn, $2 per point.
 - **Morning report context** (the extra card at the bottom): the H1 rule (daily RSI(2) under 20 and NQ above its 200-day), short watch zones, the 70% range band, and the VIX curve. Context only, not signals.

@@ -111,6 +111,16 @@ const KTChart = {
       const bw = Math.max(2, slot * 0.62);
       ctx.fillRect(cx - bw / 2, y1, bw, Math.max(1, y2 - y1));
     });
+    if (chart && chart.stale) {
+      ctx.font = "600 " + Math.max(10, fontPx - 1) + "px Inter, sans-serif";
+      ctx.textAlign = "left";
+      const label = "stale";
+      const tw = ctx.measureText(label).width + 10;
+      ctx.fillStyle = "rgba(212,162,76,0.18)";
+      ctx.fillRect(left, top, tw, fontPx + 4);
+      ctx.fillStyle = "#e6c27a";
+      ctx.fillText(label, left + 5, top + fontPx);
+    }
     if (typeof last === "number") {
       const yy = yOf(last);
       ctx.strokeStyle = "#f3f1ec";

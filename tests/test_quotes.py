@@ -22,6 +22,11 @@ class QuoteFeedTests(unittest.TestCase):
         quotes._tape["rows"] = []
         quotes._tape["source"] = "offline"
         quotes._tape["busy"] = False
+        quotes.yahoo_feed._block_until = 0.0
+        empty = Path("/tmp/kt-quote-test-missing.json")
+        if empty.exists():
+            empty.unlink()
+        quotes.yahoo_feed.tape_path = lambda: empty
 
     def tearDown(self):
         quotes._fetch = self._fetch
@@ -66,7 +71,8 @@ class QuoteFeedTests(unittest.TestCase):
         quotes._backoff["until"] = 10**12
         value = quotes.get_quotes(Path("/tmp/nowhere"), max_age=0)
         self.assertEqual(value["nq"]["price"], 100.0)
-        self.assertEqual(value["status"], "OFFLINE")
+        self.assertEqual(value["status"], "STALE")
+        self.assertTrue(value["stale"])
 
     def test_fake_tasty_stream_marks_a_fresh_quote_live(self):
         frame = pd.DataFrame(
@@ -112,6 +118,85 @@ class QuoteFeedTests(unittest.TestCase):
         value = quotes.get_quotes(Path("/tmp/nowhere"), max_age=20, levels={"onh": 3, "onl": 0})
         self.assertEqual(len(value["candles"]), 1)
         self.assertEqual(value["status"], "DELAYED")
+
+    def test_yahoo_429_backs_off_and_does_not_call_again(self):
+        calls = {"n": 0}
+
+        class Response:
+            status_code = 429
+            headers = {"Retry-After": "45"}
+
+            def json(self):
+                return {}
+
+        def fake_get(*_args, **_kwargs):
+            calls["n"] += 1
+            return Response()
+
+        original = quotes.yahoo_feed.requests.get
+        quotes.yahoo_feed.requests.get = fake_get
+        quotes.yahoo_feed._block_until = 0.0
+        try:
+            with self.assertRaises(quotes.yahoo_feed.YahooError) as caught:
+                quotes.yahoo_feed.chart("NQZ26.CME")
+            self.assertIn("HTTP 429", str(caught.exception))
+            with self.assertRaises(quotes.yahoo_feed.YahooError):
+                quotes.yahoo_feed.chart("^VIX", "1d", "1mo")
+        finally:
+            quotes.yahoo_feed.requests.get = original
+            quotes.yahoo_feed._block_until = 0.0
+        self.assertEqual(calls["n"], 1)
+
+    def test_disk_tape_is_served_stale_when_the_feed_is_down(self):
+        path = Path("/tmp/kt-quote-test-tape.json")
+        quotes.yahoo_feed.tape_path = lambda: path
+        quotes.yahoo_feed.save_tape({
+            "nq": {"symbol": "NQ", "price": 25000.0, "change": 1.0, "pct": 0.1, "source": "yahoo"},
+            "vix": {"symbol": "VIX", "price": 16.0, "change": 0.0, "pct": 0.0, "source": "yahoo"},
+            "candles": [{"t": "a", "o": 1, "h": 2, "l": 1, "c": 2}],
+            "candle_source": "yahoo",
+        })
+
+        def boom(_home):
+            raise RuntimeError("feed down")
+
+        quotes._fetch = boom
+        value = quotes.get_quotes(Path("/tmp/nowhere"), max_age=0)
+        self.assertEqual(value["nq"]["price"], 25000.0)
+        self.assertEqual(len(value["candles"]), 1)
+        self.assertTrue(value["stale"])
+        self.assertEqual(value["status"], "STALE")
+
+    def test_a_reason_never_includes_the_exception_text(self):
+        secret = "SECRETTOKENVALUE"
+        reason = quotes._public_reason(RuntimeError("Authorization Bearer " + secret))
+        self.assertEqual(reason, "RuntimeError")
+        self.assertNotIn(secret, reason)
+
+    def test_doctor_reports_probe_reasons_only(self):
+        from kings_tower import doctor
+
+        saved = {
+            "tasty_auth": doctor.tasty_auth,
+            "tasty_instrument": doctor.tasty_instrument,
+            "tasty_quote": doctor.tasty_quote,
+            "yahoo_nq": doctor.yahoo_nq,
+            "yahoo_vix": doctor.yahoo_vix,
+            "bars": doctor.bars,
+        }
+        doctor.tasty_auth = lambda _home: "HTTP 401"
+        doctor.tasty_instrument = lambda _home: "credentials missing"
+        doctor.tasty_quote = lambda _home: "credentials missing"
+        doctor.yahoo_nq = lambda _home: "HTTP 429, retry in 120s"
+        doctor.yahoo_vix = lambda: "HTTP 429, retry in 120s"
+        doctor.bars = lambda _home: "yahoo HTTP 429, retry in 120s"
+        try:
+            lines = doctor.report(Path("/tmp/nowhere"))
+        finally:
+            for name, fn in saved.items():
+                setattr(doctor, name, fn)
+        self.assertEqual(lines[0], "tastytrade auth: HTTP 401")
+        self.assertTrue(all("Bearer" not in line and "token" not in line.lower() for line in lines))
 
     def test_stale_tasty_quote_is_delayed(self):
         self.assertEqual(quotes._status({"source": "tastytrade", "fresh": False}, "offline"), "DELAYED")

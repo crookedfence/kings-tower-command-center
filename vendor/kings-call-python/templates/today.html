@@ -131,7 +131,7 @@
   <section class="card p"><div class="ch"><div class="ct">Record · live</div><span class="chip">since Nov 11</span></div>
     <div class="g2 k2" style="gap:10px">
       <div class="boxs"><div class="xs dim">Call right</div><div class="num v">{{ (rec.m ~ ' / ' ~ rec.n) if rec.n else '—' }}</div><div class="xs muted">{{ pct(rec.m / rec.n, 0) if rec.n else '' }} accuracy</div></div>
-      <div class="boxs"><div class="xs dim">Sim P&amp;L</div><div class="num v {{ 'green' if rec.sim >= 0 else 'red' }}">{{ usd(rec.sim, 0) }}</div><div class="xs muted">1–3 MNQ, after costs</div></div>
+      <div class="boxs"><div class="xs dim">Sim P&amp;L</div><div class="num v {{ 'green' if rec.sim >= 0 else 'red' }}">{{ usd(rec.sim, 0) }}</div><div class="xs muted">1–2 MNQ, after costs</div></div>
     </div>
     <div class="xs dim mt3">80%+ calls right: <span class="num soft">{{ (rec.hi_m ~ ' / ' ~ rec.hi_n) if rec.hi_n else '—' }}</span></div>
     {% if cum|length > 1 %}<div class="xs muted mt3">Running sim P&amp;L by day</div>{{ spark(cum)|safe }}{% endif %}

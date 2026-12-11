@@ -19,13 +19,14 @@ def _checker():
 
 
 class RobotPlateCheckTests(unittest.TestCase):
-    def test_css_stretches_the_robot_canvas_with_the_plate(self):
+    def test_loops_replace_the_sprite_canvas(self):
         css = (ROOT / "web" / "css" / "app.css").read_text(encoding="utf-8")
-        self.assertIn(".room-plate, .room-video, .room-overlay, .room-robot", css)
-        self.assertIn("width: 100%; height: 100%;", css)
+        self.assertIn(".room-loop", css)
         js = (ROOT / "web" / "js" / "room.js").read_text(encoding="utf-8")
         self.assertIn("layerAudit", js)
-        self.assertEqual(js.count('class="room-robot"'), 1)
+        self.assertIn("LOOPS", js)
+        self.assertEqual(js.count('class="room-loop"'), 2)
+        self.assertEqual(js.count('class="room-robot"'), 0)
 
     def test_a_blob_outside_the_matte_fails_the_block_limit(self):
         checker = _checker()

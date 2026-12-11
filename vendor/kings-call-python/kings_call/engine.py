@@ -206,8 +206,8 @@ def make_call(L, anchor, ver):
 
 # ------------------------------------------------------------------ the plan
 def sizing(entry, tp1, risk_per_mnq):
-    """Ladder: 3 MNQ if 3 x risk <= $1,000, else 2, else 1, else stand aside."""
-    n = next((k for k in (3, 2, 1) if k * risk_per_mnq <= DLL), 0)
+    """Ladder: 2 MNQ if 2 x risk <= $1,000, else 1, else stand aside. Capped at 2 MNQ (never 3), changed Dec 10, 2026."""
+    n = next((k for k in (2, 1) if k * risk_per_mnq <= DLL), 0)
     rew = round((abs(tp1 - entry) - TICK) * PT - COMM, 2)
     return dict(size_mnq=n, risk_total_usd=round(n * risk_per_mnq, 2), reward_per_mnq=rew, reward_total_usd=round(n * rew, 2))
 
@@ -285,7 +285,7 @@ def suggest_size(day, call, conf, dH, dL, flags=(), big_event=None):
     if near < 10: return dict(n=1, reason=f"Level is {near:.0f} pts from the open, so little room for the trade.")
     if conf >= 0.8:
         if ratio < 0.25 and not fl:
-            return dict(n=3, reason=f"High confidence: {p0} past hit, and price is much closer to {call} (ratio {r}). Days like this hit about 86–89%.")
+            return dict(n=2, reason=f"High confidence: {p0} past hit, and price is much closer to {call} (ratio {r}). Days like this hit about 86–89%. Capped at 2 MNQ.")
         return dict(n=2, reason=f"Confidence {p0} past hit" + (f", but {', '.join(fl)}." if fl else f"; ratio {r} isn't a clear-cut lean."))
     if conf >= 0.75 and ratio <= 0.6 and not fl:
         return dict(n=2, reason=f"Middling: {p0} past hit, ratio {r}. Your usual 2.")
@@ -293,9 +293,16 @@ def suggest_size(day, call, conf, dH, dL, flags=(), big_event=None):
 
 
 # ------------------------------------------------------------------ grade (4:30 PM)
-def _sim(O, H, L, C, side, e, stop, tgt, end=None, start=1):
-    """All out at TP (limit fills only on a 1-tick trade-through), else the fixed stop (checked first), else time exit."""
+TIME_EXIT_MIN = 720   # 12:00 ET noon time exit (changed Dec 10, 2026): a trade still open is closed at the 11:59 bar's close
+
+
+def _sim(O, H, L, C, side, e, stop, tgt, end=None, start=1, mins=None, exit_min=None):
+    """All out at TP (limit fills only on a 1-tick trade-through), else the fixed stop (checked first), else time exit.
+    With mins (bar minute-of-day) and exit_min, bars at/after exit_min are not traded and the exit is the last bar before it."""
     end = len(O) - 1 if end is None else min(end, len(O) - 1)
+    if mins is not None and exit_min is not None:
+        while end > start and mins[end] >= exit_min:
+            end -= 1
     for i in range(start, end + 1):
         if (L[i] <= stop) if side == 1 else (H[i] >= stop):
             fill = min(stop, O[i]) if side == 1 else max(stop, O[i])
@@ -318,7 +325,8 @@ def sim_plan(r, side_level, L, plan, ver="premarket"):
         return (f"skipped: {'9:30' if start == 0 else '9:31'} open already past the level", None, 0)
     if abs(lev - o) < 10: return ("skipped: level under 10 pts away", None, 0)
     e = o + sg * TICK; stop = o - sg * plan["stop_pts"]
-    res = _sim(O, H, Lo, C, sg, e, stop, plan["tp1"], None, start=start)
+    mins = r.index.hour * 60 + r.index.minute
+    res = _sim(O, H, Lo, C, sg, e, stop, plan["tp1"], None, start=start, mins=mins, exit_min=TIME_EXIT_MIN)
     return (f"{res[0]} {r.index[res[2]].strftime('%H:%M')}", res[1], res[2])
 
 

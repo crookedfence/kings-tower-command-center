@@ -114,10 +114,10 @@ def today():
     locked = str(call.get("locked_at") or "")
     try: lt = dt.datetime.fromisoformat(locked.replace(" ", "T")); locked_at = lt.strftime("%-I:%M %p"); locked_et = lt.strftime("%Y-%m-%d %H:%M")
     except Exception: locked_at, locked_et = "—", ""
-    before925 = et_now[:10] < date or (et_now[:10] == date and et_now[11:] < "09:25")
+    before920 = et_now[:10] < date or (et_now[:10] == date and et_now[11:] < "09:20")
     fill_note = ("Grading fills at the 9:31 open (official 9:30 call)." if official else
-                 "Grading fills at the 9:30 open (plan locked by 9:25)." if (locked_et and locked_et <= f"{date} 09:25") or before925 else
-                 "9:15 plan missed the 9:25 lock; grading uses the 9:31 fill (official 9:30 call).")
+                 "Grading fills at the 9:30 open (plan locked by 9:20)." if (locked_et and locked_et <= f"{date} 09:20") or before920 else
+                 "9:15 plan missed the 9:20 lock; grading uses the 9:31 fill (official 9:30 call).")
     flags = (L.get("on_window") or "").split(" · ")[1:]
     jrow = next((r for r in J if r["date"] == date), {})
     wrong = None

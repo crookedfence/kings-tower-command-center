@@ -21,15 +21,17 @@ const KT = {
     KTRoom.boot(document.getElementById("room"));
     KTRoom.onBack = () => KT.resetView();
     KTScene.onFrame = () => KT.placeLabels();
+    const relayout = (paint) => {
+      KTScene.resize();
+      if (KTRoom.open) {
+        KTRoom.layout();
+        if (paint) KTRoom.paint(false);
+      }
+    };
     window.addEventListener("resize", () => {
+      relayout(false);
       clearTimeout(KT._resizeTimer);
-      KT._resizeTimer = setTimeout(() => {
-        KTScene.resize();
-        if (KTRoom.open) {
-          KTRoom.layout();
-          KTRoom.paint(false);
-        }
-      }, 150);
+      KT._resizeTimer = setTimeout(() => relayout(true), 60);
     });
     document.querySelectorAll("#side button").forEach((btn) => {
       btn.addEventListener("click", () => KT.show(btn.dataset.view));
@@ -230,6 +232,7 @@ const KT = {
     if (KT.view !== "dashboard" && KT.view !== "towers") KT.show("dashboard");
     const bot = ((KT.state && KT.state.bots) || []).find((row) => row.id === id);
     if (id === "hq" || (id === "the_call" && bot && !bot.coming_soon)) {
+      if (window.KTScene) KTScene.focusTower(id, true);
       KTRoom.enter(id === "hq" ? { id: "hq", room_mode: "idle" } : bot);
       KT.paintRight();
       return;
@@ -239,7 +242,9 @@ const KT = {
   },
 
   resetView() {
+    const leaving = KTRoom.key;
     KT.selected = "the_call";
+    if (window.KTScene && leaving) KTScene.focusTower(leaving, false);
     KTRoom.close(() => {
       KT.paintRight();
     });
@@ -346,7 +351,7 @@ const KT = {
     }
     if (KT.quotes && KT.quotes.candles && KT.quotes.candles.length && KT.selected === "the_call") {
       const canvas = document.getElementById("chart");
-      if (canvas) KTChart.draw(canvas, { candles: KT.quotes.candles, lines: KT.quotes.lines || [], note: KT.quotes.candle_note || "" });
+      if (canvas) KTChart.draw(canvas, { candles: KT.quotes.candles, lines: KT.quotes.lines || [], note: KT.quotes.candle_note || "", stale: !!KT.quotes.stale });
     }
   },
 
@@ -399,14 +404,14 @@ const KT = {
       const last = KT.quotes && KT.quotes.nq && KT.quotes.nq.price;
       const candles = (KT.quotes && KT.quotes.candles) || [];
       const lines = ((KT.quotes && KT.quotes.lines) || []).filter((line) => priceNear(line.value, last));
-      KTChart.draw(canvas, { candles, lines, last });
+      KTChart.draw(canvas, { candles, lines, last, stale: !!(KT.quotes && KT.quotes.stale) });
     }
   },
 
   paintTimeline(timeline) {
     const foot = document.getElementById("timeline");
     const items = [
-      ["plan", "09:25", "PLAN", "Defined bias, levels, and risk."],
+      ["plan", "09:20", "PLAN", "Defined bias, levels, and risk."],
       ["update", "10:00", "UPDATE", "Market structure shift noted."],
       ["grade", "16:30", "GRADE", "Review & score execution."],
     ];
@@ -742,7 +747,7 @@ function botPanel(bot, stage) {
         <div class="rowline"><div class="k">SIM</div><div class="v ${ (dated.pnl_value || 0) >= 0 ? "up" : "down"}">${esc(dated.pnl || "—")}</div></div>`;
   const scan = livePlan
     ? (bot.scanner || []).filter((line) => !/\d{2},\d{3}/.test(line.text) || priceNear((line.text.match(/\d{2},\d{3}(?:\.\d+)?/) || [""])[0].replace(/,/g, ""), header))
-    : [{ t: stamp, text: (dated.outcome || "No result") + (dated.pnl ? " " + dated.pnl : "") }, { t: "09:25", text: "Next plan at 9:25 AM ET." }];
+    : [{ t: stamp, text: (dated.outcome || "No result") + (dated.pnl ? " " + dated.pnl : "") }, { t: "09:20", text: "Next plan at 9:20 AM ET." }];
   return `
     <div class="card"><h3>${esc(title)}</h3>
       <div class="kv">${rows}</div>

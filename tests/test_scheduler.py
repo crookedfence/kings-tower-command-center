@@ -24,14 +24,14 @@ class SchedulerTests(unittest.TestCase):
     def test_next_job_is_in_the_future_on_a_weekday(self):
         moment = datetime(2026, 12, 10, 8, 0, tzinfo=NY)  # Thursday
         upcoming = next_job(moment, session_fn=lambda day: {"trade": True})
-        self.assertEqual(upcoming["hm"], "09:25")
+        self.assertEqual(upcoming["hm"], "09:20")
         self.assertIn("plan", upcoming["label"])
 
     def test_next_job_skips_weekends_when_told(self):
         moment = datetime(2026, 12, 12, 10, 0, tzinfo=NY)  # Saturday
         upcoming = next_job(moment, session_fn=lambda day: {"trade": datetime.fromisoformat(day).weekday() < 5})
         self.assertEqual(upcoming["at"][:10], "2026-12-14")
-        self.assertEqual(upcoming["hm"], "09:25")
+        self.assertEqual(upcoming["hm"], "09:20")
 
     def test_lock_allows_one_holder(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -68,13 +68,13 @@ class SchedulerTests(unittest.TestCase):
         moment = datetime(2026, 12, 10, 23, 50, tzinfo=NY)
         upcoming = next_job(moment, session_fn=lambda day: {"trade": datetime.fromisoformat(day).weekday() < 5})
         self.assertEqual(upcoming["at"][:10], "2026-12-11")
-        self.assertEqual(upcoming["hm"], "09:25")
+        self.assertEqual(upcoming["hm"], "09:20")
 
     def test_dst_morning_still_lands_on_nine_twenty_five(self):
         # 2026-03-08 is the US spring-forward. The plan is after the jump.
         moment = datetime(2026, 3, 8, 8, 30, tzinfo=NY)
         upcoming = next_job(moment, session_fn=lambda day: {"trade": True})
-        self.assertEqual(upcoming["hm"], "09:25")
+        self.assertEqual(upcoming["hm"], "09:20")
 
     def test_restart_does_not_repeat_a_fired_alert(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -96,7 +96,7 @@ class SchedulerTests(unittest.TestCase):
 
     def test_scheduler_calls_kings_call_at_the_new_clock(self):
         text = (Path(__file__).resolve().parent.parent / "kings_tower" / "scheduler.py").read_text(encoding="utf-8")
-        self.assertIn('("09:25", "9:25 AM plan")', text)
+        self.assertIn('("09:20", "9:20 AM plan")', text)
         self.assertIn('("10:00", "10:00 AM update")', text)
         self.assertIn("jobs.morning", text)
         self.assertIn("jobs.grade", text)

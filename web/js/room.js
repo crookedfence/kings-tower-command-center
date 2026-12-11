@@ -11,6 +11,10 @@ const RED = "#ff5555";
 const WHT = "#ebebeb";
 const GRY = "#969696";
 const INSET = 3;
+const LOOPS = {
+  hq: { src: "art/robot/hq-loop.webm", x: 400 / 3, y: 960 / 3, w: 2133 / 3, h: 1200 / 3 },
+  the_call: { src: "art/robot/call-loop.webm", x: 0, y: 560 / 3, w: 2844 / 3, h: 1600 / 3 },
+};
 
 const ROOMS = {
   the_call: {
@@ -126,8 +130,8 @@ const KTRoom = {
       <img class="room-back" alt="">
       <div class="room-fit">
         <img class="room-plate" alt="">
-        <video class="room-video" autoplay muted playsinline loop preload="auto" hidden></video>
-        <canvas class="room-robot" width="${ROOM_W}" height="${ROOM_H}" hidden></canvas>
+        <video class="room-loop" data-key="hq" muted playsinline loop preload="auto"></video>
+        <video class="room-loop" data-key="the_call" muted playsinline loop preload="auto"></video>
         <canvas class="room-overlay" width="${ROOM_W}" height="${ROOM_H}"></canvas>
       </div>
       <div class="room-stack" hidden>
@@ -138,8 +142,11 @@ const KTRoom = {
     this.fit = host.querySelector(".room-fit");
     this.backplate = host.querySelector(".room-back");
     this.plate = host.querySelector(".room-plate");
-    this.video = host.querySelector(".room-video");
-    this.robotCanvas = host.querySelector(".room-robot");
+    this.videos = {};
+    host.querySelectorAll(".room-loop").forEach((video) => {
+      this.videos[video.dataset.key] = video;
+    });
+    this.video = this.videos.hq;
     this.overlay = host.querySelector(".room-overlay");
     this.stack = host.querySelector(".room-stack");
     this.banner = host.querySelector(".room-banner");
@@ -148,14 +155,40 @@ const KTRoom = {
       if (this.onBack) this.onBack();
     });
     host.hidden = true;
+    this._preload();
+  },
+
+  _preload() {
     ["art/kt-room-hq.jpg", "art/kt-room-hq-3840.jpg", "art/kt-room-the-call.jpg", "art/kt-room-the-call-3840.jpg"].forEach((src) => {
       const img = new Image();
       img.src = src;
+      if (img.decode) img.decode().catch(() => {});
+    });
+    Object.keys(this.videos).forEach((key) => {
+      const video = this.videos[key];
+      const loop = LOOPS[key];
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.autoplay = false;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+      video.src = loop.src;
+      const prime = () => {
+        video.pause();
+        try { video.currentTime = 0; } catch (err) { /* first frame is enough */ }
+      };
+      video.addEventListener("loadeddata", prime, { once: true });
+      const play = video.play();
+      if (play && play.then) play.then(prime).catch(() => {});
     });
   },
 
   _fadeMs() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 180 : 520;
   },
 
   enter(bot) {
@@ -180,9 +213,13 @@ const KTRoom = {
         this.host.classList.add("in");
         return;
       }
+      // Two frames so the opacity-0 state paints before the fade. One frame
+      // gets coalesced with removing hidden, and WebKit snaps instead of fading.
       requestAnimationFrame(() => {
-        if (gen !== this._gen || !this.host) return;
-        this.host.classList.add("in");
+        requestAnimationFrame(() => {
+          if (gen !== this._gen || !this.host) return;
+          this.host.classList.add("in");
+        });
       });
     };
     if (this.plate.complete && this.plate.naturalWidth) show();
@@ -197,10 +234,6 @@ const KTRoom = {
     if (this.banner) this.banner.src = spec.plate;
     this._watch = (this._watch || 0) + 1;
     this._stopFrames();
-    if (this.video) {
-      this.video.pause();
-      this.video.hidden = true;
-    }
     this._clip = null;
   },
 
@@ -220,7 +253,7 @@ const KTRoom = {
         if (done) done();
         return;
       }
-      if (this.video) this.video.pause();
+      Object.keys(this.videos || {}).forEach((key) => this.videos[key].pause());
       this._stopFrames();
       if (this.host) this.host.hidden = true;
       document.body.classList.remove("room-on");
@@ -246,6 +279,7 @@ const KTRoom = {
     this.fit.style.top = oy + "px";
     this.fit.style.width = Math.round(ROOM_W * scale) + "px";
     this.fit.style.height = Math.round(ROOM_H * scale) + "px";
+    this._placeLoops();
     const need = sw * (window.devicePixelRatio || 1);
     const src = this._plateSrc(need);
     if (this.plate.getAttribute("src") !== src) {
@@ -299,7 +333,7 @@ const KTRoom = {
         <div class="rowline"><span>Target</span><b>${moneyNear(plan.tp1)}</b></div>`],
       ["Chart", `<canvas class="room-card-chart"></canvas>`],
       ["Stats", `<div class="px">${record.label || "—"}</div><div class="muted">${record.win_rate == null ? "" : Math.round(record.win_rate * 100) + "% wins"}</div>`],
-      ["Next plan", `<div class="px">${countdown}</div><div class="muted">${(next && next.label) || "9:25 AM ET"}</div>`],
+      ["Next plan", `<div class="px">${countdown}</div><div class="muted">${(next && next.label) || "9:20 AM ET"}</div>`],
     ];
     this.cards.innerHTML = cards.map((card) => `<article class="room-card"><h3>${card[0]}</h3>${card[1]}</article>`).join("");
     const canvas = this.cards.querySelector(".room-card-chart");
@@ -453,40 +487,55 @@ const KTRoom = {
     node.style.clipPath = poly ? "polygon(" + poly + ")" : "none";
   },
 
+  _placeLoops() {
+    Object.keys(this.videos || {}).forEach((key) => {
+      const video = this.videos[key];
+      const loop = LOOPS[key];
+      if (!video || !loop) return;
+      video.style.left = (loop.x / ROOM_W * 100) + "%";
+      video.style.top = (loop.y / ROOM_H * 100) + "%";
+      video.style.width = (loop.w / ROOM_W * 100) + "%";
+      video.style.height = (loop.h / ROOM_H * 100) + "%";
+    });
+  },
+
   _playRobot(bot) {
-    if (!this.video) return;
     this.plate.hidden = false;
-    // The full clip is never shown. A loose mask was painting the clip's own room
-    // over the plate. The canvas draws a tight alpha matte instead.
-    this.video.hidden = true;
-    this.video.style.clipPath = "none";
-    if (this.robotCanvas) this.robotCanvas.style.clipPath = "none";
-    if (this._stacked() || !this.spec) {
-      this.video.pause();
-      this._stopFrames();
-      this._clip = null;
-      return;
-    }
-    const clip = this._clipName(bot || {});
-    const room = this.key === "hq" ? "hq" : "call";
-    const src = "art/robot/" + clip + ".webm";
-    if (this._clip !== src) {
-      this._clip = src;
-      this.video.muted = true;
-      this.video.defaultMuted = true;
-      this.video.loop = true;
-      this.video.autoplay = true;
-      this.video.playsInline = true;
-      this.video.setAttribute("muted", "");
-      this.video.setAttribute("autoplay", "");
-      this.video.setAttribute("playsinline", "");
-      this.video.setAttribute("webkit-playsinline", "");
-      this.video.onerror = () => {};
-      this.video.src = src;
-      const play = this.video.play();
-      if (play && play.catch) play.catch(() => {});
-    }
-    this._startFrames(room, clip);
+    const active = this.key === "the_call" ? "the_call" : "hq";
+    const show = !this._stacked() && !!this.spec && !!LOOPS[active];
+    Object.keys(this.videos || {}).forEach((key) => {
+      const video = this.videos[key];
+      const on = show && key === active;
+      video.classList.toggle("on", on);
+      if (!on) {
+        video.pause();
+        return;
+      }
+      const start = () => {
+        if (!this.open || this.key !== active) return;
+        const play = video.play();
+        if (play && play.then) {
+          play.then(() => this._watchLoop(video)).catch(() => {
+            video.classList.remove("on");
+          });
+        }
+      };
+      if (video.readyState >= 2) start();
+      else video.addEventListener("loadeddata", start, { once: true });
+    });
+    if (bot) this._clip = active;
+  },
+
+  _watchLoop(video) {
+    const mark = video.currentTime || 0;
+    clearTimeout(this._loopTimer);
+    this._loopTimer = setTimeout(() => {
+      if (!this.open || !video.classList.contains("on")) return;
+      if ((video.currentTime || 0) < mark + 0.04) {
+        video.classList.remove("on");
+        video.pause();
+      }
+    }, 1600);
   },
 
   _armStall(room, clip) {
@@ -585,15 +634,17 @@ const KTRoom = {
   layerAudit() {
     const fit = this.fit ? this.fit.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
     const plate = this.plate ? this.plate.getBoundingClientRect() : fit;
-    const robot = this.robotCanvas ? this.robotCanvas.getBoundingClientRect() : fit;
-    const spec = this._frameSpec() || {};
+    const key = this.key === "the_call" ? "the_call" : "hq";
+    const loop = LOOPS[key] || { x: 0, y: 0, w: 0, h: 0 };
+    const video = this.videos && this.videos[key];
+    const loopBox = video ? video.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
     const quads = [];
     if (this.spec && this.spec.corners) {
       Object.keys(this.spec.corners).forEach((name) => {
         quads.push(plateCorners(this.spec, name));
       });
     }
-    const videos = document.querySelectorAll(".room-video");
+    const videos = document.querySelectorAll(".room-loop");
     const canvases = document.querySelectorAll(".room-robot");
     const bannerEl = this.banner;
     const banner = bannerEl ? bannerEl.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
@@ -603,24 +654,25 @@ const KTRoom = {
       stacked: !!this._stacked(),
       canvasCount: canvases.length,
       videoCount: videos.length,
-      videoHidden: !videos.length || videos[0].hidden === true,
+      loopOn: !!(video && video.classList.contains("on")),
       fit: box(fit),
       plate: box(plate),
-      robot: box(robot),
+      loop: { x: loop.x, y: loop.y, w: loop.w, h: loop.h },
+      loopBox: box(loopBox),
       banner: box(banner),
-      matte: { x: spec.x || 0, y: spec.y || 0, w: spec.w || 0, h: spec.h || 0 },
-      poly: spec.poly || [],
       quads: quads,
     };
   },
 
   motionSample() {
-    const video = this.video;
+    const key = this.key === "the_call" ? "the_call" : "hq";
+    const video = this.videos && this.videos[key];
+    const time = video ? Number(video.currentTime) || 0 : 0;
     return {
-      mode: this._usingFrames ? "frames" : "video",
-      currentTime: video ? Number(video.currentTime) || 0 : 0,
-      frameTime: Number(this._frameTime) || 0,
-      frame: this._frameIndex || 0,
+      mode: video && video.classList.contains("on") ? "video" : "plate",
+      currentTime: time,
+      frameTime: time,
+      frame: 0,
       paused: !video || !!video.paused,
     };
   },
@@ -651,7 +703,7 @@ const KTRoom = {
     });
     out.bot_left = this._textPanel(700, 420, (d, w) => {
       this._center(d, 18, "TODAY", "bold 54px 'DejaVu Sans', Inter, sans-serif", GOLD, w);
-      this._center(d, 100, "9:25 PLAN", "bold 48px 'DejaVu Sans', Inter, sans-serif", WHT, w);
+      this._center(d, 100, "9:20 PLAN", "bold 48px 'DejaVu Sans', Inter, sans-serif", WHT, w);
       this._center(d, 175, "10:00 UPDATE", "bold 48px 'DejaVu Sans', Inter, sans-serif", WHT, w);
       this._center(d, 250, "16:30 GRADE", "bold 48px 'DejaVu Sans', Inter, sans-serif", WHT, w);
     });
@@ -683,35 +735,9 @@ const KTRoom = {
     ctx.restore();
   },
 
-  _clearRobot(ctx) {
-    const k = this._pixel || 1;
-    const poly = this._robotPoints().map(([x, y]) => [x * k, y * k]);
-    let x0 = ctx.canvas.width;
-    let y0 = ctx.canvas.height;
-    let x1 = 0;
-    let y1 = 0;
-    if (!poly.length) return;
-    poly.forEach(([x, y]) => {
-      x0 = Math.min(x0, x);
-      y0 = Math.min(y0, y);
-      x1 = Math.max(x1, x);
-      y1 = Math.max(y1, y);
-    });
-    if (x1 <= x0 || y1 <= y0) return;
-    x0 = Math.max(0, Math.floor(x0));
-    y0 = Math.max(0, Math.floor(y0));
-    x1 = Math.min(ctx.canvas.width, Math.ceil(x1));
-    y1 = Math.min(ctx.canvas.height, Math.ceil(y1));
-    const image = ctx.getImageData(x0, y0, x1 - x0, y1 - y0);
-    const pix = image.data;
-    for (let y = y0; y < y1; y += 1) {
-      for (let x = x0; x < x1; x += 1) {
-        if (!insidePoly(x, y, poly)) continue;
-        const o = ((y - y0) * (x1 - x0) + (x - x0)) * 4;
-        pix[o + 3] = 0;
-      }
-    }
-    ctx.putImageData(image, x0, y0);
+  _clearRobot() {
+    // The loop video sits under the monitor overlay. Punching a hole here
+    // used the old loose matte and erased screen text.
   },
 
   _debugCorners(ctx) {
@@ -857,7 +883,7 @@ const KTRoom = {
     out.bc = this._chartPanel(1400, 800, bot);
     out.br = this._textPanel(1000, 1100, (d, w) => {
       this._center(d, 40, "NEXT PLAN", "bold 72px 'DejaVu Sans', Inter, sans-serif", GOLD, w);
-      this._center(d, 180, "9:25 AM ET", "bold 90px 'DejaVu Sans', Inter, sans-serif", WHT, w);
+      this._center(d, 180, "9:20 AM ET", "bold 90px 'DejaVu Sans', Inter, sans-serif", WHT, w);
       this._center(d, 340, this._countdown(), "bold 80px 'DejaVu Sans', Inter, sans-serif", GOLD, w);
       this._center(d, 500, "Market order at the 9:30 open", "40px 'DejaVu Sans', Inter, sans-serif", GRY, w);
     });

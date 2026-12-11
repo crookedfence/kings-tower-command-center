@@ -22,13 +22,13 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 SERVICE_NAME = "kings-tower-scheduler.service"
 JOBS = (
-    ("09:25", "9:25 AM plan"),
+    ("09:20", "9:20 AM plan"),
     ("10:00", "10:00 AM update"),
     ("16:30", "4:30 PM grade"),
 )
 # (key, clock, kings_call phase). The strategy functions are unchanged.
 SLOTS = (
-    ("pre", "09:25", "premarket"),
+    ("pre", "09:20", "premarket"),
     ("open", "10:00", "open"),
     ("grade", "16:30", "grade"),
 )
@@ -139,7 +139,7 @@ class SingleScheduler:
 
 
 def next_job(moment: dt.datetime | None = None, session_fn=None) -> dict | None:
-    """Next 9:25 / 10:00 / 16:30 slot on a trading day. Display only."""
+    """Next 9:20 / 10:00 / 16:30 slot on a trading day. Display only."""
     moment = moment or now_et()
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=NY)
@@ -390,7 +390,7 @@ def load_fired(now: dt.datetime | None = None) -> set[str]:
 
 
 def _clock(home: Path) -> None:
-    """Run the 9:25 plan, 10:00 update, and 4:30 grade. Retries for 20 minutes."""
+    """Run the 9:20 plan, 10:00 update, and 4:30 grade. Retries for 20 minutes."""
     from kings_call import cme_calendar as cal
     from kings_call import jobs
 
