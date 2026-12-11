@@ -1,0 +1,2 @@
+<div class="sm muted">Last synced <span class="soft num">{{ et_time(synced) }}</span></div>
+<div class="xs muted" style="margin-top:2px">Price feed now: <span class="{{ 'green' if feed.level == 'live' else 'amber' }}">{{ feed.detail }}</span>{% if L and L.bars_source %}<br>This plan used: <span class="soft">{{ L.bars_source }}</span>{% endif %}</div>

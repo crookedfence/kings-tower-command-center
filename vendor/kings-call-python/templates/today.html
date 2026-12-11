@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block heading %}King's Call{% endblock %}
+{% block sub %}{% if date %}{{ day_label(date, True) }} · NQ overnight high / low call{% else %}NQ overnight high / low call{% endif %}{% endblock %}
+{% block tools %}{% if date %}
+  {% if prev_d %}<a class="iconbtn" href="/?date={{ prev_d }}" title="Previous day">‹</a>{% else %}<span class="iconbtn dis">‹</span>{% endif %}
+  <span class="datepill num">{{ date }}</span>
+  {% if next_d %}<a class="iconbtn" href="/?date={{ next_d }}" title="Next day">›</a>{% else %}<span class="iconbtn dis">›</span>{% endif %}
+{% endif %}{% endblock %}
+{% block body %}
+{% if not date %}
+<div class="stack">{% include "_sync.html" %}<div class="miss">Not available: no call yet. The morning job fills this in before the open.</div></div>
+{% else %}
+{% set up = call.call == 'ONH' %}
+{% set conf = call.confidence or 0 %}
+
+<div class="dash">
+
+  <!-- HERO: the call -->
+  <section class="card p a-hero hero">
+    <div class="ch" style="margin-bottom:0">
+      <div><div class="ct">NQ Futures <span class="dot"></span></div>
+        <div class="cs">{{ 'Official call · 9:30 open (no 9:15 plan today)' if official else "Today's game plan · 9:15" }} · locked {{ locked_at }} ET{% if is_replay %} · replay{% endif %}</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        {% if flags %}<span class="chip warn">⚠ {{ flags|join(' · ') }}</span>{% endif %}
+      </div>
+    </div>
+
+    <div class="hmid">
+      <div class="hcol">
+        <div class="kpis">
+          <div class="kpi"><div class="k">VIX</div><div class="v num">{{ nf(L.vix_prior) }}</div><div class="s">prior close{% if L.vix_ts %} · curve {{ nf(L.vix_ts, 2) }}{% endif %}</div></div>
+          <div class="kpi"><div class="k">Expected range</div><div class="v num">{{ nf(L.er_median, 0) if L.er_median else '—' }}<span style="font-size:12px;color:var(--dim)"> pts</span></div><div class="s">70% band {{ nf(L.er_band_lo, 0) }}–{{ nf(L.er_band_hi, 0) }}</div></div>
+        </div>
+        <div class="lvl">
+          <div><span class="green">ONH</span><span class="n num">{{ nf(onh_lv) }}</span><span class="d num">{{ nf(call.dist_onh_pts, 0) }} pts</span></div>
+          <div><span class="soft">{{ 'OPEN' if official else 'PRE-MKT' }}</span><span class="n num">{{ nf(call.anchor) }}</span><span class="d num">{{ pct(call.pos_in_range, 0) }} up range</span></div>
+          <div><span class="red">ONL</span><span class="n num">{{ nf(onl_lv) }}</span><span class="d num">{{ nf(call.dist_onl_pts, 0) }} pts</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bf5e2"/><stop offset=".55" stop-color="#2dd4bf"/><stop offset="1" stop-color="#3ddc97"/></linearGradient>
+            <radialGradient id="rf" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(45,212,191,.0)"/><stop offset=".78" stop-color="rgba(45,212,191,.05)"/><stop offset="1" stop-color="rgba(61,220,151,.20)"/></radialGradient></defs>
+            <circle cx="100" cy="100" r="94" fill="url(#rf)" stroke="rgba(150,255,215,.16)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(150,255,215,.10)" stroke-width="9"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 100 100)"
+              stroke-dasharray="{{ '%.1f'|format(conf * 515.2) }} 600" style="filter:drop-shadow(0 0 7px rgba(111,240,220,.75))"/>
+            <circle cx="100" cy="18" r="4.5" fill="#d9fff6" style="filter:drop-shadow(0 0 6px #6ff0dc)"/>
+          </svg>
+          <div class="in"><div class="cl">{{ call.call }}</div><div class="pc num">{{ pct(call.confidence, 0) }}</div></div>
+        </div>
+        <div class="rcap">{{ 'Overnight high' if up else 'Overnight low' }} gets hit first</div>
+      </div>
+
+      <div class="hcol">
+        <div class="kpi"><div class="k">Sim P&amp;L{% if jrow.sim_size %} · {{ jrow.sim_size }} MNQ{% endif %}</div>
+          {% if jrow.sim_usd is not none %}<div class="v num {{ 'green' if jrow.sim_usd > 0 else 'red' if jrow.sim_usd < 0 else '' }}">{{ money(jrow.sim_usd) }}</div>
+            <div class="s">{% if jrow.call_correct is not none %}<span class="{{ 'green' if jrow.call_correct else 'red' }}">{{ '✓ call right' if jrow.call_correct else '✗ call wrong' }}</span> · {{ jrow.first_touch }} {{ jrow.first_touch_time }} · {% endif %}{{ jrow.sim_e1b_result or jrow.sim_e1a_result or '' }}</div>
+          {% elif jrow.graded_at %}<div class="v num muted">—</div><div class="s">{{ 'no trade' if (jrow.sim_e1b_result or jrow.sim_e1a_result or '').startswith('skip') else 'no result' }}</div>
+          {% else %}<div class="v num muted">pending</div><div class="s">grades at 4:30 PM ET</div>{% endif %}</div>
+        <div class="kpi"><div class="k">Trust</div><div class="v {{ 'green' if call.trustworthy else 'soft' }}" style="font-size:19px">{{ 'HIGH' if call.trustworthy else 'LOWER' }}</div>
+          <div class="s">past hit <span class="num">{{ pct(call.bucket_hist_hit, 0) }}</span> in bucket {{ call.bucket }} ({{ call.bucket_hist_n }} days)</div></div>
+      </div>
+    </div>
+
+    <div class="week" title="Graded result of each day's call this week">
+      {% for w in week %}<div class="wd {{ w.st }} {{ 'here' if w.here }}"><span>{{ w.name }}</span><div class="m">{{ '✓' if w.st == 'right' else '✕' if w.st == 'wrong' else '–' if w.st == 'neither' else '' }}</div>
+        <span class="p num {{ 'green' if w.pnl and w.pnl > 0 else 'red' if w.pnl and w.pnl < 0 else '' }}">{{ money(w.pnl) if w.pnl is not none else '' }}</span></div>{% endfor %}
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="card p a-plan plan">
+    <div class="ch"><div class="ct">Trade plan <span class="chip" style="margin-left:2px">sim only</span></div>
+      {% if plan %}{% set short = plan.side == 'short' %}<span class="chip {{ 'bad' if short else 'hi' }}" style="font-weight:600">{{ 'SHORT' if short else 'LONG' }} → {{ plan.target_level }}</span>{% endif %}</div>
+    {% if plan %}{% set short = plan.side == 'short' %}
+    <div class="prow" style="border-top:0;padding-top:0"><div><div class="k">Entry</div><div class="v num" style="font-size:30px">{{ nf(plan.entry) }}</div></div>
+      <div style="text-align:right"><div class="k">Size · MNQ</div><div class="sz" style="margin-top:6px">{% for k in [1,2,3] %}<button class="btn num {{ 'on' if size and size.n == k }}" onclick="setN({{k}})" id="b{{k}}">{{k}}</button>{% endfor %}</div></div></div>
+    <div class="prow"><div><div class="k">Stop loss</div><div class="s num">{{ nf(plan.stop_pts, 0) }} pts from your fill</div></div><div class="v num amber">{{ nf(plan.stop) }}</div></div>
+    <div class="prow"><div><div class="k">Take profit 1</div><div class="s">1 tick inside {{ plan.target_level }}</div></div><div class="v num sky">{{ nf(plan.tp1) }}</div></div>
+    <div class="prow"><div><div class="k">Take profit 2</div><div class="s">reference only{% if jrow.t2_hit is not none %} · {{ ('hit ' ~ (jrow.t2_hit_time or '')) if jrow.t2_hit else 'not hit' }}{% endif %}</div></div><div class="v num sky">{{ nf(plan.t2_level) if plan.t2_level is not none else '—' }}</div></div>
+    <div class="rrbar"><div><div class="k">Risk · <span class="nn">{{ size.n if size else 2 }}</span> MNQ</div><div class="v num" id="risk"></div></div>
+      <div><div class="k">TP pays</div><div class="v num green" id="rew"></div></div>
+      <div><div class="k">Reward / risk</div><div class="v num green">{{ ('1 : ' ~ '%.2f'|format(rr)) if rr is not none else '—' }}</div></div></div>
+    <div class="noord">🔒 Read-only · plan &amp; simulation, no orders</div>
+    <script>
+      const RISK={{ plan.risk_usd }}, REW={{ plan.reward_per_mnq or 0 }};
+      const m=x=>'$'+x.toLocaleString('en-US',{maximumFractionDigits:2});
+      function setN(n){document.getElementById('risk').textContent=m(n*RISK);document.getElementById('rew').textContent=m(n*REW);
+        document.querySelectorAll('.nn').forEach(e=>e.textContent=n);[1,2,3].forEach(k=>document.getElementById('b'+k).classList.toggle('on',k===n));}
+      setN({{ size.n if size else 2 }});
+    </script>
+    {% else %}<div class="miss">Not available: trade plan</div>{% endif %}
+  </section>
+
+  <!-- CHART -->
+  <section class="card p a-chart">
+    <div class="ch" style="margin-bottom:8px">
+      <div><div class="ct">NQ · 1m <span class="chip" id="chsrc">loading…</span></div></div>
+      <div class="seg" id="chrng"><button data-r="open" class="on">Open</button><button data-r="on">Overnight</button><button data-r="all">Full day</button></div>
+    </div>
+    <div class="chartwrap"><div id="kcchart"></div><div class="chmsg" id="chmsg">Loading candles…</div></div>
+    <div class="legend" id="chleg"></div>
+  </section>
+
+  <!-- 9:41 UPDATE -->
+  <section class="card p a-upd">
+    <div class="ch"><div><div class="ct">9:41 update <span class="dot"></span></div><div class="cs">Re-check with the 9:30 open</div></div>
+      {% if upd %}<span class="chip {{ 'hi' if upd.call == call.call else 'warn' }}">{{ 'confirms' if upd.call == call.call else 'changes' }}</span>{% endif %}</div>
+    {% if call.version == 'premarket' %}
+      {% if upd %}
+        <div class="bubble">{% if upd.call == call.call %}<b>✓ The open confirms {{ upd.call }} · {{ pct(upd.confidence, 0) }}.</b> Your 9:15 plan stands.
+          {% else %}<b class="amber">⚠ The open changes the call to {{ upd.call }} · {{ pct(upd.confidence, 0) }}.</b> Your 9:15 plan was {{ call.call }}. Trade it smaller or stand aside.{% endif %}
+          <span class="tm num">{{ (upd.locked_at|string)[11:16] if upd.locked_at else '' }}</span></div>
+        <div class="ustats"><div>Open<span class="num">{{ nf(upd.anchor) }}</span></div><div>Past hit<span class="num">{{ pct(upd.bucket_hist_hit, 0) }}</span></div>
+          <div>To ONH<span class="num">{{ nf(upd.dist_onh_pts, 0) }} pts</span></div><div>To ONL<span class="num">{{ nf(upd.dist_onl_pts, 0) }} pts</span></div></div>
+      {% else %}
+        <div class="bubble">{{ 'Waiting for the 9:30 data. It usually lands about 9:40 ET.' if past_open else 'Comes after the open, about 9:40 ET. Your 9:15 plan is the main call.' }}</div>
+      {% endif %}
+    {% else %}
+      <div class="bubble">The official 9:30 call is the plan today, so there is no separate update.</div>
+    {% endif %}
+    <div class="chips"><a class="chip" href="/history">View history</a><a class="chip" href="/journal">Open journal</a><a class="chip" href="/journal#log">Log a practice trade</a></div>
+  </section>
+</div>
+
+<!-- LOWER ROW -->
+<div class="lower">
+  <section class="card p"><div class="ch"><div class="ct">Record · live</div><span class="chip">since Nov 11</span></div>
+    <div class="g2 k2" style="gap:10px">
+      <div class="boxs"><div class="xs dim">Call right</div><div class="num v">{{ (rec.m ~ ' / ' ~ rec.n) if rec.n else '—' }}</div><div class="xs muted">{{ pct(rec.m / rec.n, 0) if rec.n else '' }} accuracy</div></div>
+      <div class="boxs"><div class="xs dim">Sim P&amp;L</div><div class="num v {{ 'green' if rec.sim >= 0 else 'red' }}">{{ usd(rec.sim, 0) }}</div><div class="xs muted">1–3 MNQ, after costs</div></div>
+    </div>
+    <div class="xs dim mt3">80%+ calls right: <span class="num soft">{{ (rec.hi_m ~ ' / ' ~ rec.hi_n) if rec.hi_n else '—' }}</span></div>
+    {% if cum|length > 1 %}<div class="xs muted mt3">Running sim P&amp;L by day</div>{{ spark(cum)|safe }}{% endif %}
+  </section>
+
+  <section class="card p"><div class="ch"><div class="ct">ONH / ONL odds</div><span class="chip">{{ sample.days }} days · {{ sample.start[:4] }}–{{ sample.end[:4] }}</span></div>
+    <div class="g2 k2" style="gap:8px 12px">
+      <div><div class="xs dim">At least one tagged</div><div class="num lg">{{ pct(T.at_least_one, 0) }}</div></div>
+      <div><div class="xs dim">Other also tagged</div><div class="num lg">{{ pct(T.other_also_hit_given_one, 0) }}</div></div>
+      <div><div class="xs dim">Tagged by 9:45</div><div class="num lg">{{ pct(T.touch_by['9:45'], 0) }}</div></div>
+      <div><div class="xs dim">Tagged by 10:30</div><div class="num lg">{{ pct(T.touch_by['10:30'], 0) }}</div></div>
+    </div>
+    <div class="xs dim mt2">Median run-past {{ call.call }}: <span class="num soft">{{ nf(R[call.call].median_pts, 0) }} pts</span></div>
+    <div class="boxs mt3 sm">
+      <div class="row" style="padding:3px 0"><span class="soft">Model</span><span class="num">{{ pct(base.c.acc, 1) }} · live {{ base.m }}/{{ base.n }}</span></div>
+      <div class="row" style="padding:3px 0"><span class="soft">Nearer level first</span><span class="num">{{ pct(base.c.nearer_acc, 1) }} · live {{ base.nr }}/{{ base.n }}</span></div>
+      <div class="xs muted mt1">Past = walk-forward 2014–25, {{ '{:,}'.format(base.c.n) }} days, {{ '9:30' if ver == 'open' else '9:15' }} version.</div>
+    </div>
+  </section>
+
+  <section class="card p"><div class="ch"><div class="ct">Plan notes</div></div>
+    {% if plan %}
+    {% if size %}<div class="skybox"><div style="color:#bfeaf7;font-weight:600">Plan size: {{ size.n }} MNQ</div><div class="sm soft">{{ size.reason }}</div></div>{% endif %}
+    {% if plan.t2_level is not none and plan.t2_read %}<div class="sm soft mt3"><span class="dim">T2 {{ nf(plan.t2_level) }}:</span> {{ plan.t2_read }}</div>{% endif %}
+    {% if plan.t2_stop_plan %}<div class="xs muted mt2">{{ plan.t2_stop_plan }}</div>{% endif %}
+    <div class="sm soft2 mt3">{{ fill_note }}</div>
+    {% if wrong %}<div class="sm soft mt2"><span style="color:#ffa99f;font-weight:600">If wrong:</span> {{ wrong }}</div>{% endif %}
+    {% else %}<div class="miss">Not available: trade plan</div>{% endif %}
+  </section>
+
+  <section class="card p wide"><div class="ch"><div class="ct">Morning report context <span class="pill">context only · not a signal</span></div></div>
+    <div class="g3 ctx">
+      <div><div class="sm dim">H1 rule (daily RSI(2) &lt; 20 and above 200-day)</div>
+        {% if ctx.h1 and ctx.h1.rsi2 is defined %}<div class="num" style="font-size:18px;margin-top:4px">RSI(2) {{ ctx.h1.rsi2 }} · {{ 'above' if ctx.h1.above200 else 'below' }} 200-day {{ '{:,}'.format(ctx.h1.sma200) }}</div>{% endif %}
+        <div class="sm {{ 'green' if ctx.h1 and ctx.h1.signal else 'soft' }} mt1">{{ ctx.h1.text if ctx.h1 else 'Runs with the 9:15 job.' }}</div></div>
+      <div><div class="sm dim">Short watch zones (NQ)</div>
+        {% for name, v in zones %}<div class="row" style="padding:2px 0"><span class="soft">{{ name }}</span><span class="num">{{ nf(v) }}</span></div>{% endfor %}
+        <div class="xs muted mt1">Levels to watch, not signals. Shorting a touch has been a coin flip.</div></div>
+      <div><div class="sm dim">Expected range band (70%)</div><div class="num" style="font-size:22px;margin-top:4px">{{ nf(L.er_band_lo, 0) }}–{{ nf(L.er_band_hi, 0) }} pts</div>
+        <div class="sm soft mt1 num">Typical up {{ nf(L.er_up_typ) }} · down {{ nf(L.er_dn_typ) }}</div>
+        <div class="sm dim mt1">VIX/VIX3M {{ nf(L.vix_ts, 2) if L.vix_ts else '—' }} {{ '(inverted)' if L.vix_ts and L.vix_ts > 1 else '(contango)' if L.vix_ts else '' }} · ES is context only</div></div>
+    </div>
+    <div class="strip" style="padding:14px 0 0;margin-top:14px;border-top:1px solid var(--line)">
+      <span><span class="muted">Overnight NQ / ES</span> <span class="num" style="margin-left:4px">{{ sgn(L.nq_on_pct) }} / {{ sgn(L.es_on_pct) }}</span></span>
+      <span><span class="muted">Calendar</span>
+        {% for e in events %}<span class="{{ 'amber' if 'high' in e.impact|lower }}" style="margin-left:12px">{{ e.time }} {{ e.event }}</span>{% else %}<span class="muted" style="margin-left:8px">none listed</span>{% endfor %}</span>
+    </div>
+  </section>
+</div>
+<div class="xs muted" style="margin-top:14px">Backtest of this plan 2023–25 (out of sample, ladder size): {{ usd(LB.usd_per_day_all, 2) }}/day on average · {{ pct(LB.pct_days_ge_300, 0) }} of days ≥ $300 · {{ pct(LB.pct_days_ge_500, 0) }} ≥ $500 · {{ pct(LB.pct_days_loss, 0) }} losing days.</div>
+<div style="margin-top:10px">{% include "_sync.html" %}</div>
+
+<script>window.KC = {{ {'date': date, 'levels': chart_levels, 'firstTouch': jrow.first_touch, 'firstTouchTime': jrow.first_touch_time, 'call': call.call, 'planTime': (call.locked_at|string)[11:16] if call.locked_at else None}|tojson }};</script>
+{% endif %}
+{% endblock %}

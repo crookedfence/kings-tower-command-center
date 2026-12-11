@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Kings Tower
+GenericName=Call plan castle
+Comment=Opens the King's Call game plan in its own window. Never places a trade.
+Exec=__ROOT__/scripts/launch.sh
+Path=__ROOT__
+Icon=__ROOT__/assets/kings-tower.png
+Terminal=false
+Categories=Utility;
+Keywords=kings;tower;call;nq;
+StartupNotify=true

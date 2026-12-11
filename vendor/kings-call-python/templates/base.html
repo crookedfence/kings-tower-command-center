@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King's Call</title><meta name="description" content="NQ overnight first-touch plan">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2303140d' stroke='%233ddc97' stroke-width='2'/%3E%3Cpath d='M8 21l-1-9 5 4 4-7 4 7 5-4-1 9z' fill='%233ddc97'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<div class="shell">
+  <aside class="side"><div class="side-in">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff0dc"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs><circle cx="16" cy="16" r="14.5" fill="rgba(61,220,151,.10)" stroke="url(#lg)" stroke-width="1.6"/><path d="M8.5 21.5l-1.2-9.2 5 4 3.7-6.8 3.7 6.8 5-4-1.2 9.2z" fill="url(#lg)"/></svg>King's Call</a>
+    <nav class="snav">
+      <a href="/" class="{{ 'on' if page=='today' }}"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Today</a>
+      <a href="/history" class="{{ 'on' if page=='history' }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>History</a>
+      <a href="/journal" class="{{ 'on' if page=='journal' }}"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Journal</a>
+    </nav>
+    <div class="sgrow"></div>
+    <div class="mstat"><b>Market status</b><div class="st"><span class="dot" id="mdot"></span><span id="mtxt">CME Globex</span></div><div class="tm num" id="mclk">--:--:-- ET</div></div>
+    <div class="me"><div class="av">Q</div><div><b>Quinton</b><span>Local · plan &amp; sim only</span></div></div>
+  </div></aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>{% block heading %}King's Call{% endblock %}</h1><div class="sub">{% block sub %}{% endblock %}</div></div>
+      <div class="tools">{% block tools %}{% endblock %}
+        <span class="feed {{ feed.level }}" title="{{ feed.detail }}"><i></i>{{ feed.label }}</span></div>
+    </div>
+    {% block body %}{% endblock %}
+    <div class="credit">Local · plan &amp; sim only, no orders · Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a></div>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='vendor/lightweight-charts.standalone.production.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

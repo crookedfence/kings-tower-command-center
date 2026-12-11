@@ -1,0 +1,8 @@
+# Native window (GTK / WebKit) plus the read-only price path King's Call already uses.
+pywebview==5.4
+python-dotenv==1.2.4
+yfinance==0.2.66
+pandas==2.2.3
+numpy==2.1.3
+requests==2.32.3
+segno==1.6.6

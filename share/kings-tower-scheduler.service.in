@@ -1,0 +1,15 @@
+[Unit]
+Description=Kings Tower clock for the King's Call plan, update, and grade
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=__ROOT__
+ExecStart=__ROOT__/.venv/bin/python -m kings_tower.scheduler
+Restart=on-failure
+RestartSec=20
+Environment=PYTHONUNBUFFERED=1
+Environment=KINGS_CALL_HOME=__CALL_HOME__
+
+[Install]
+WantedBy=default.target

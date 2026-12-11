@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyc
+node_modules/
+dist/
+build/
+*.log
+
+# Runtime notebook (data/kings_call.db) and local verification shots
+data/
+*.db
+*.sqlite
+*.sqlite3
+verify-out/
+
+.DS_Store
+*.egg-info/
+.pytest_cache/

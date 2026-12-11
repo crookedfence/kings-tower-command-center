@@ -1,0 +1,288 @@
+{
+ "_note": "Model constants copied from the original King's Call (Jarvis, Dec 2026). Fit on NQ 1-min data 2014-2025; do not edit by hand.",
+ "m0_fit": {
+  "features": [
+   "dlog"
+  ],
+  "lam": 0.1,
+  "w": [
+   0.24579861405191278,
+   -1.8146000111294156
+  ],
+  "mu": [
+   -0.19581767041882672
+  ],
+  "sd": [
+   1.6543674160558015
+  ],
+  "fill": {
+   "dlog": -0.12942346768857566
+  }
+ },
+ "expected_range_fit": {
+  "coef": {
+   "b0": 0.11542744467541688,
+   "l_on": 0.3067605275366464,
+   "l_vix": 0.4099137184144106
+  },
+  "C": {
+   "R": [
+    0.6711022686440121,
+    0.9850991461420733,
+    1.4974125026564997
+   ],
+   "up": [
+    0.12628366578282302,
+    0.42947393648955823,
+    0.9190375578843214
+   ],
+   "dn": [
+    0.11208838119307021,
+    0.42551308908936264,
+    1.0631720362790467
+   ]
+  }
+ },
+ "calibration": {
+  "open": {
+   "desc": "Official 9:30 call: 9:30 open vs full overnight range 18:00-09:29:59",
+   "n": 2826,
+   "acc": 0.7636,
+   "nearer_acc": 0.7619,
+   "hi80_share": 0.4452,
+   "hi80_hit": 0.8863,
+   "buckets": [
+    {
+     "lo": 0.5,
+     "hi": 0.55,
+     "n": 245,
+     "raw_hit": 0.5061,
+     "avg_conf": 0.5239,
+     "hit": 0.5061
+    },
+    {
+     "lo": 0.55,
+     "hi": 0.6,
+     "n": 229,
+     "raw_hit": 0.6157,
+     "avg_conf": 0.5752,
+     "hit": 0.6157
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.65,
+     "n": 264,
+     "raw_hit": 0.6894,
+     "avg_conf": 0.626,
+     "hit": 0.676
+    },
+    {
+     "lo": 0.65,
+     "hi": 0.7,
+     "n": 239,
+     "raw_hit": 0.6611,
+     "avg_conf": 0.6746,
+     "hit": 0.676
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.75,
+     "n": 270,
+     "raw_hit": 0.7333,
+     "avg_conf": 0.7246,
+     "hit": 0.7333
+    },
+    {
+     "lo": 0.75,
+     "hi": 0.8,
+     "n": 321,
+     "raw_hit": 0.7477,
+     "avg_conf": 0.7754,
+     "hit": 0.7477
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.85,
+     "n": 304,
+     "raw_hit": 0.7599,
+     "avg_conf": 0.8268,
+     "hit": 0.7599
+    },
+    {
+     "lo": 0.85,
+     "hi": 0.9,
+     "n": 340,
+     "raw_hit": 0.8853,
+     "avg_conf": 0.8761,
+     "hit": 0.8853
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 614,
+     "raw_hit": 0.9495,
+     "avg_conf": 0.944,
+     "hit": 0.9495
+    }
+   ]
+  },
+  "premarket": {
+   "desc": "Preview 9:15: pre-market price vs overnight range so far (18:00-09:14), graded on those levels",
+   "n": 2839,
+   "acc": 0.752,
+   "nearer_acc": 0.751,
+   "hi80_share": 0.4731,
+   "hi80_hit": 0.869,
+   "buckets": [
+    {
+     "lo": 0.5,
+     "hi": 0.55,
+     "n": 225,
+     "raw_hit": 0.4711,
+     "avg_conf": 0.5249,
+     "hit": 0.4711
+    },
+    {
+     "lo": 0.55,
+     "hi": 0.6,
+     "n": 213,
+     "raw_hit": 0.5446,
+     "avg_conf": 0.5761,
+     "hit": 0.5446
+    },
+    {
+     "lo": 0.6,
+     "hi": 0.65,
+     "n": 256,
+     "raw_hit": 0.6328,
+     "avg_conf": 0.6262,
+     "hit": 0.6328
+    },
+    {
+     "lo": 0.65,
+     "hi": 0.7,
+     "n": 249,
+     "raw_hit": 0.6386,
+     "avg_conf": 0.6756,
+     "hit": 0.6386
+    },
+    {
+     "lo": 0.7,
+     "hi": 0.75,
+     "n": 270,
+     "raw_hit": 0.763,
+     "avg_conf": 0.7266,
+     "hit": 0.763
+    },
+    {
+     "lo": 0.75,
+     "hi": 0.8,
+     "n": 283,
+     "raw_hit": 0.7739,
+     "avg_conf": 0.7744,
+     "hit": 0.7739
+    },
+    {
+     "lo": 0.8,
+     "hi": 0.85,
+     "n": 321,
+     "raw_hit": 0.7819,
+     "avg_conf": 0.8253,
+     "hit": 0.7819
+    },
+    {
+     "lo": 0.85,
+     "hi": 0.9,
+     "n": 374,
+     "raw_hit": 0.8717,
+     "avg_conf": 0.8758,
+     "hit": 0.8717
+    },
+    {
+     "lo": 0.9,
+     "hi": 1.0,
+     "n": 648,
+     "raw_hit": 0.9105,
+     "avg_conf": 0.9443,
+     "hit": 0.9105
+    }
+   ]
+  }
+ },
+ "plan_dists": {
+  "mae_q90": 0.3014925463467625,
+  "run_q50": 0.4272895341444891,
+  "n": 728
+ },
+ "onl_stats": {
+  "sample": {
+   "days": 979,
+   "start": "2022-01-03",
+   "end": "2025-12-31",
+   "source": "local Databento NQ 1-min, RTH 9:30-16:00, ON 18:00-9:30, roll days dropped"
+  },
+  "timing": {
+   "touch_by": {
+    "9:45": 0.5751,
+    "10:30": 0.8039,
+    "11:30": 0.8856
+   },
+   "at_least_one": 0.9642,
+   "both": 0.2686,
+   "neither": 0.0358,
+   "other_also_hit_given_one": 0.2786,
+   "other_also_hit_given_first": {
+    "ONH": 0.284,
+    "ONL": 0.2723
+   },
+   "median_first": "9:37"
+  },
+  "runpast": {
+   "ONH": {
+    "n": 505,
+    "median_pts": 83.25,
+    "p90_pts": 227.8,
+    "median_er": 0.4,
+    "p90_er": 1.05,
+    "back_inside": 0.915,
+    "close_beyond": 0.554
+   },
+   "ONL": {
+    "n": 435,
+    "median_pts": 103.75,
+    "p90_pts": 291.65,
+    "median_er": 0.46,
+    "p90_er": 1.29,
+    "back_inside": 0.92,
+    "close_beyond": 0.503
+   }
+  }
+ },
+ "ladder_backtest": {
+  "days": 702,
+  "trade_days": 513,
+  "win_rate": 0.61,
+  "usd_per_day_all": -3.24,
+  "usd_per_trade_day": -4.43,
+  "total_usd": -2274.0,
+  "pct_days_ge_300": 0.131,
+  "pct_days_ge_500": 0.038,
+  "pct_trade_days_ge_300": 0.179,
+  "pct_trade_days_ge_500": 0.053,
+  "pct_days_loss": 0.283,
+  "worst_day_usd": -958.5,
+  "worst_day": "2025-04-14",
+  "best_day_usd": 2215.5,
+  "worst_month_usd": -3044.0,
+  "worst_month": "2024-09",
+  "best_month_usd": 2805.0,
+  "losing_months": 18,
+  "months": 36,
+  "max_dd_usd": -11594.0,
+  "exits": {
+   "TP1": 304,
+   "stop": 189,
+   "time exit": 20
+  }
+ }
+}

@@ -1,0 +1,12 @@
+---
+description: Kings Tower hard rules. No trades, no secrets, reuse kings_call, match the mockups, and ship a zip with one top folder.
+alwaysApply: true
+---
+
+# Kings Tower
+
+- Never place a trade. Never call an order, cancel, replace, or account-management endpoint. Prices and the saved notebook are read-only.
+- Never print, log, or commit `.env` or the tastytrade keys. The app reads them at runtime from the King's Call folder and does not copy them.
+- Reuse `kings_call` for the strategy and the engine. Do not rewrite the overnight high / overnight low plan.
+- Match the approved art under the refs folder (`kt-scene-base.jpg`, `kt-room-the-call.jpg`, `kt-room-the-call-screens.jpg`). Screen content sits inside the bezels.
+- Build zips only with `python -m kings_tower.pack`. The archive's only top folder is `kings-tower/`, so `cd ~ && rm -rf kings-tower && unzip -o kings-tower.zip && cd kings-tower && ./install.sh` works.

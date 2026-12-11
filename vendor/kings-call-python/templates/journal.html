@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block heading %}Journal{% endblock %}
+{% block sub %}Graded days, sim P&amp;L and your own practice trades{% endblock %}
+{% block body %}
+<div class="stack">
+  <div>{% include "_sync.html" %}</div>
+  <div class="g4">
+    <div class="card p4"><div class="sm dim">Call right</div><div class="num v">{{ (g|selectattr('call_correct')|list|length ~ ' / ' ~ g|length) if g else '—' }}</div><div class="xs muted mt1">graded days</div></div>
+    <div class="card p4"><div class="sm dim">80%+ calls right</div><div class="num v">{{ (hi|selectattr('call_correct')|list|length ~ ' / ' ~ hi|length) if hi else '—' }}</div><div class="xs muted mt1">trust days</div></div>
+    <div class="card p4"><div class="sm dim">Sim P&amp;L</div><div class="num v {{ 'green' if sim >= 0 else 'red' }}">{{ usd(sim, 0) }}</div><div class="xs muted mt1">ladder size 1–3 MNQ, graded all out at TP1 (else original stop, else time exit), after costs</div></div>
+    <div class="card p4"><div class="sm dim">Practice P&amp;L</div><div class="num v">{{ usd(prac_sum, 0) if prac else '—' }}</div><div class="xs muted mt1">{{ (prac|length ~ ' trades logged') if prac else 'none logged yet' }}</div></div>
+  </div>
+  <p class="sm dim" style="margin-top:12px">Baselines, same {{ g|length }} days: nearer-level rule right <span class="num" style="color:var(--ink)">{{ near|selectattr('nearer_correct')|list|length }} / {{ near|length }}</span> · random-direction sim P&amp;L <span class="num {{ 'green' if rnd_sum >= 0 else 'red' }}">{{ usd(rnd_sum, 0) if rnd else '—' }}</span> <span class="muted">(50/50 expected value, same plan rules and size)</span></p>
+  <section class="card tw">
+    <table><thead><tr class="label"><th>Date</th><th>Call</th><th>%</th><th>Result</th><th>Sim P&amp;L</th><th>Practice trade</th></tr></thead><tbody>
+    {% for r in rows %}<tr>
+      <td class="num">{{ r.date }}</td>
+      <td class="{{ 'green' if r.call == 'ONH' else 'red' }}" style="font-weight:600">{{ r.call or '—' }}</td>
+      <td class="num">{{ ((r.p_call * 100)|round|int ~ '%') if r.p_call is not none else '—' }}</td>
+      <td>{% if r.pending %}<span class="muted">pending (grades 4:30 PM)</span>{% elif r.call_correct is none %}<span class="muted">{{ '—' if r.first_touch and r.first_touch != 'neither' else 'neither tagged' }}</span>
+          {% else %}<span class="{{ 'green' if r.call_correct else 'red' }}">{{ '✓ right' if r.call_correct else '✗ wrong' }}</span> <span class="muted sm num">· {{ r.first_touch }} {{ r.first_touch_time }}</span>{% endif %}</td>
+      <td class="num">{% if r.sim_usd is not none %}<span class="{{ 'green' if r.sim_usd > 0 else 'red' if r.sim_usd < 0 else '' }}">{{ money(r.sim_usd) }}</span> <span class="muted sm">· {{ r.sim_size }} MNQ{{ (' · ' ~ r.fill) if r.fill }}</span>
+          {% else %}<span class="muted">{{ 'no trade' if (r.sim_e1b_result or r.sim_e1a_result or '').startswith('skip') else 'stand aside' if r.sim_size == 0 else '—' }}</span>{% endif %}</td>
+      <td class="num">{% if r.practice_side %}<span class="{{ 'green' if (r.practice_pnl_usd or 0) > 0 else 'red' if (r.practice_pnl_usd or 0) < 0 else '' }}">{{ r.practice_side }} {{ money(r.practice_pnl_usd) }}</span>{% else %}<span style="color:var(--muted)">—</span>{% endif %}</td>
+    </tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section class="card p4" id="log"><div class="label mb3">Log a practice trade (Tradovate sim or real, typed in by hand)</div>
+    <form method="post" class="form">
+      <input name="date" type="date" value="{{ today }}" required>
+      <select name="side"><option value="short">short</option><option value="long">long</option></select>
+      <input name="qty" type="number" min="1" max="10" value="1" style="width:70px" title="MNQ">
+      <input name="entry" type="number" step="0.25" placeholder="entry">
+      <input name="exit" type="number" step="0.25" placeholder="exit">
+      <input name="pnl" type="number" step="0.01" placeholder="P&L $ (optional)">
+      <input name="notes" placeholder="notes" style="flex:1;min-width:140px">
+      <button class="go">Save</button></form>
+    <div class="xs muted mt2">If P&amp;L is blank it is worked out as points × $2 × MNQ − $1.50 per MNQ.</div></section>
+  {% if replays %}<p class="xs muted">{{ replays|map(attribute="date")|join(", ") }}: rebuilt on this computer from Yahoo 1-minute data (replay), shown in the table but not counted in the live record above.</p>{% endif %}
+  <p class="xs muted">Record imported from the original King's Call (live calls since Nov 11, 2026). New days are added by the 9:15 / 4:30 jobs on this computer.</p>
+</div>
+{% endblock %}

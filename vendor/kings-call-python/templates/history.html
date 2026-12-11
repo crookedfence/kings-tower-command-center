@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block heading %}History{% endblock %}
+{% block sub %}Last {{ ndays }} trading days{% if first %} ({{ day_label(first) }} – {{ day_label(last) }}){% endif %}. Each morning's 9:15 game plan, graded after the close. The live journal stays separate.{% endblock %}
+{% block body %}
+<div class="stack">
+  {% include "_sync.html" %}
+  <div class="g2" style="gap:12px">
+    <div class="card p4"><div class="sm dim">Call right</div><div class="num v">{{ (hits ~ ' / ' ~ graded) if graded else '—' }}</div><div class="xs muted mt1">{{ pct(hits / graded, 0) if graded else 'no grades yet' }}</div></div>
+    <div class="card p4"><div class="sm dim">Sim P&amp;L</div><div class="num v {{ 'green' if pnl_sum >= 0 else 'red' }}">{{ usd(pnl_sum, 0) }}</div><div class="xs muted mt1">{{ traded }} of {{ ndays }} days traded</div></div>
+  </div>
+  <div class="hist">
+  {% for x in cards %}
+    <section class="card p4">
+      <div class="row"><h2 class="lg num" style="margin:0;font-weight:600">{{ day_label(x.date) }}</h2><div class="xs muted">{{ '' if x.noData else ('Live' if x.live else 'Replayed 9:15 plan') }}</div></div>
+      {% if x.noData %}<div class="miss">No data for this day.</div>{% else %}
+      {% set c, p, j = x.c, x.p, x.j %}
+      <div class="row mt3"><div><span class="{{ 'green' if c.call == 'ONH' else 'red' }}" style="font-size:30px;font-weight:700">{{ c.call }}</span><span class="num" style="font-size:30px;margin-left:8px">{{ pct(c.confidence, 0) }}</span></div>
+        <div style="text-align:right">{% if x.skipped %}<div class="soft2" style="font-weight:600">No trade</div>{% else %}
+          <div class="num {{ 'soft2' if x.pnl is none else 'green' if x.pnl >= 0 else 'red' }}" style="font-size:24px;font-weight:600">{{ usd(x.pnl, 0) if x.pnl is not none else ('pending' if not j.graded_at else '—') }}</div>{% endif %}
+          <div class="xs muted">{% if j.call_correct is not none %}{{ '✓' if j.call_correct else '✗' }} {{ j.first_touch }} {{ j.first_touch_time }}{% endif %}{{ (' · ' ~ x.fill) if x.fill }}</div></div></div>
+      <div class="sm mt2 {{ 'red' if p.side == 'short' else 'green' }}" style="font-weight:600">{{ 'SHORT' if p.side == 'short' else 'LONG' }} to {{ c.call }}</div>
+      <div class="g3 mt2" style="gap:8px">
+        <div><div class="xs dim">Entry</div><div class="num lg">{{ nf(p.entry) }}</div></div>
+        <div><div class="xs dim">Stop</div><div class="num lg amber">{{ nf(p.stop) }}</div><div class="num muted" style="font-size:11px">{{ nf(p.stop_pts, 0) }} pts</div></div>
+        <div><div class="xs dim">Take profit</div><div class="num lg sky">{{ nf(p.tp1) }}</div></div>
+      </div>
+      {% if p.t2_level is not none %}<div class="sm mt2"><div class="row"><span class="dim">T2 (reference only)</span><span class="num sky">{{ nf(p.t2_level) }}{{ (' · hit ' ~ (j.t2_hit_time or '')) if j.t2_hit == 1 else (' · not hit' if j.t2_hit == 0 else '') }}</span></div>
+        {% if p.t2_read %}<div class="xs muted mt1">{{ p.t2_read }}</div>{% endif %}</div>{% endif %}
+      {% if x.size %}<div class="skybox mt3"><div style="color:#bae6fd;font-weight:600">Plan size: {{ x.size.n }} MNQ</div><div class="sm soft">{{ x.size.reason }}</div>
+        {% if not x.skipped and x.pnl is not none %}<div class="xs muted mt1">Sim P&amp;L at plan size: all contracts out at TP1, else original stop, else time exit.</div>{% endif %}</div>{% endif %}
+      {% endif %}
+    </section>
+  {% endfor %}
+  </div>
+  <p class="xs muted">Sim P&amp;L grades all contracts out at TP1 (1 tick inside the called level), otherwise the original stop (fixed, never tightened), otherwise the time exit at the close; T2 is a reference level only. A 9:15 plan fills at the 9:30 open; a 9:30 call fills at 9:31 (1 tick of slippage, $1.50 per MNQ round turn).</p>
+</div>
+{% endblock %}

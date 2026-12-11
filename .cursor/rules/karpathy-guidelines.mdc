@@ -1,0 +1,30 @@
+---
+description: Think before coding, keep the change small, and stop only when a check proves it. Use on every Kings Tower edit.
+alwaysApply: true
+---
+
+# Karpathy guidelines
+
+Bias toward caution. For a one-line fix, use judgment.
+
+## Think before coding
+
+State the assumption. If two readings fit the request, name both before picking. If a smaller approach works, say so. If something is unclear, stop and name it.
+
+## Keep it simple
+
+Write the minimum that solves the request. No extra features, no abstraction for a single call site, no config that nobody asked for. If a change is a few times longer than the behavior it adds, rewrite it.
+
+## Surgical changes
+
+Touch only the lines the request needs. Match the surrounding style. Mention unrelated dead code, and leave it. Remove an import only when this change made it unused.
+
+## Goal-driven check
+
+Name the check before editing, then loop until it passes.
+
+- A logic change needs a failing test that goes green.
+- A window change needs `scripts/verify.sh` (city, hover, The Call's signal states, back) plus the unit tests.
+- "It compiles" is not the check.
+
+These rules are working when diffs stay small and the check was named up front.

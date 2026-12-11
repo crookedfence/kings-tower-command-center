@@ -1,0 +1,4 @@
+three.js r160.1
+https://github.com/mrdoob/three.js
+SPDX-License-Identifier: MIT
+Bundled locally so Kings Tower does not fetch it at runtime.
