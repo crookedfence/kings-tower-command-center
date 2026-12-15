@@ -8,8 +8,10 @@ from zoneinfo import ZoneInfo
 
 from kings_tower.scheduler import (
     SingleScheduler,
+    _public_failure,
     find_kc_auto,
     fired_token,
+    job_failure_line,
     load_fired,
     next_job,
     read_status,
@@ -103,6 +105,14 @@ class SchedulerTests(unittest.TestCase):
         self.assertNotIn("auto_loop", text)
         self.assertNotIn("place_order", text)
         self.assertNotIn("/home/daddy", text)
+
+    def test_a_failed_job_logs_the_reason_without_a_secret(self):
+        line = job_failure_line("9:20 AM plan", RuntimeError("yahoo download failed"))
+        self.assertIn("9:20 AM plan failed, will retry:", line)
+        self.assertIn("yahoo download failed", line)
+        hidden = _public_failure(RuntimeError("refresh token SECRETVALUE"))
+        self.assertEqual(hidden, "RuntimeError")
+        self.assertNotIn("SECRETVALUE", hidden)
 
     def test_call_home_prefers_this_user_over_a_fixed_account(self):
         """Config, then this user's folder. A fixed /home/<name> path must not win."""

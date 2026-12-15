@@ -203,6 +203,19 @@ class QuoteFeedTests(unittest.TestCase):
         self.assertEqual(quotes._status({"source": "yahoo"}, "yahoo"), "DELAYED")
         self.assertEqual(quotes._status({"source": "offline"}, "offline"), "OFFLINE")
 
+    def test_missing_websockets_is_named(self):
+        self.assertEqual(
+            quotes._bars_failure(ImportError("No module named 'websockets'")),
+            "websockets is not installed",
+        )
+        self.assertEqual(quotes._bars_failure(ImportError("No module named 'pandas'")), "ImportError")
+        root = Path(__file__).resolve().parent.parent
+        requirements = (root / "requirements.txt").read_text(encoding="utf-8")
+        project = (root / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn("websockets==", requirements)
+        self.assertIn("websockets==", project)
+        self.assertIn("segno==", project)
+
 
 if __name__ == "__main__":
     unittest.main()

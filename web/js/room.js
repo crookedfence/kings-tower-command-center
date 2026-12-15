@@ -326,14 +326,14 @@ const KTRoom = {
     const moneyNear = (n) => near(n) ? money(n) : "—";
     const record = bot.record || {};
     const cards = this.key === "hq" ? this._hqCards(px, countdown) : [
-      ["Price", `<div class="px">${px}</div><div class="muted">${quote.label || "NQ"}</div>`],
-      ["Plan", `<div class="px">${(plan.direction || "—").toString().toUpperCase()}</div>
+      ["Price", `<div class="px">${esc(px)}</div><div class="muted">${esc(quote.label || "NQ")}</div>`],
+      ["Plan", `<div class="px">${esc(String(plan.direction || "—").toUpperCase())}</div>
         <div class="rowline"><span>Entry</span><b>${moneyNear(plan.entry)}</b></div>
         <div class="rowline"><span>Stop</span><b>${moneyNear(plan.stop)}</b></div>
         <div class="rowline"><span>Target</span><b>${moneyNear(plan.tp1)}</b></div>`],
       ["Chart", `<canvas class="room-card-chart"></canvas>`],
-      ["Stats", `<div class="px">${record.label || "—"}</div><div class="muted">${record.win_rate == null ? "" : Math.round(record.win_rate * 100) + "% wins"}</div>`],
-      ["Next plan", `<div class="px">${countdown}</div><div class="muted">${(next && next.label) || "9:20 AM ET"}</div>`],
+      ["Stats", `<div class="px">${esc(record.label || "—")}</div><div class="muted">${record.win_rate == null ? "" : Math.round(record.win_rate * 100) + "% wins"}</div>`],
+      ["Next plan", `<div class="px">${esc(countdown)}</div><div class="muted">${esc((next && next.label) || "9:20 AM ET")}</div>`],
     ];
     this.cards.innerHTML = cards.map((card) => `<article class="room-card"><h3>${card[0]}</h3>${card[1]}</article>`).join("");
     const canvas = this.cards.querySelector(".room-card-chart");
@@ -354,12 +354,12 @@ const KTRoom = {
     const market = (window.KT && KT.state && KT.state.market) || {};
     const vixPx = vix.price == null ? "—" : Number(vix.price).toLocaleString(undefined, { maximumFractionDigits: 2 });
     return [
-      ["Sim P&L", `<div class="px">${hq.combined || "—"}</div>`],
-      ["Price", `<div class="px">${px}</div><div class="muted">NQ</div>`],
+      ["Sim P&L", `<div class="px">${esc(hq.combined || "—")}</div>`],
+      ["Price", `<div class="px">${esc(px)}</div><div class="muted">NQ</div>`],
       ["Chart", `<canvas class="room-card-chart"></canvas>`],
-      ["VIX", `<div class="px">${vixPx}</div>`],
-      ["Clock", `<div class="px">${market.clock || "—"}</div><div class="muted">${market.label || ""}</div>`],
-      ["Next plan", `<div class="px">${countdown}</div>`],
+      ["VIX", `<div class="px">${esc(vixPx)}</div>`],
+      ["Clock", `<div class="px">${esc(market.clock || "—")}</div><div class="muted">${esc(market.label || "")}</div>`],
+      ["Next plan", `<div class="px">${esc(countdown)}</div>`],
     ];
   },
 

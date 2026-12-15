@@ -72,6 +72,11 @@ class PackTests(unittest.TestCase):
         self.assertIn("config.json", install)
         self.assertIn("kings_call_home", install)
 
+    def test_proof_folder_and_zips_are_ignored(self):
+        text = (Path(__file__).resolve().parent.parent / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("verify-out/", text)
+        self.assertIn("*.zip", text)
+
 
 if __name__ == "__main__":
     unittest.main()

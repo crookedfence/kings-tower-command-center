@@ -82,7 +82,11 @@ def grade(day=None):
 
 
 def seed(path=None):
-    """Load the original King's Call record (Nov 11 - Dec 7, 2026) so the Journal starts with his real history."""
+    """Load the made-up example record into the local database.
+
+    The live journal is data/kings_call.db. Running this again writes the
+    example over days that are already stored.
+    """
     path = path or os.path.join(ROOT, "seed", "kings_call_record.json")
     d = json.load(open(path)); n = 0
     lv = {}

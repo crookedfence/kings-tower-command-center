@@ -3,7 +3,7 @@
   python kc.py serve [--auto] [--port 8050]   dashboard at http://127.0.0.1:8050 (--auto runs the jobs on the clock)
   python kc.py morning [--date D] [--at HH:MM] [--open] [--force]   9:15 game plan (or --open for the 9:30 update)
   python kc.py grade [--date D]                4:30 PM grade + sim P&L
-  python kc.py seed                            import the original King's Call record (Nov 11 - Dec 7, 2026)
+  python kc.py seed                            load the made-up example into a new database (do not run this over a journal you want to keep)
 Prices: tastytrade real time (read-only) with automatic Yahoo fallback. Plan and simulation only: nothing here can place an order."""
 import argparse, threading
 from kings_call import jobs

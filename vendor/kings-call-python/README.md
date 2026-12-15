@@ -18,7 +18,7 @@ python3 -m venv .venv
 .venv/bin/python kc.py seed
 ```
 
-`seed` loads your King's Call record so far (live calls Nov 11 – Dec 7, 2026) so the Journal isn't empty.
+`seed` loads the made-up example in `seed/` so a brand-new Journal is not empty. Your real journal is `data/kings_call.db` on this computer. Do not run `seed` again if that database already has your days. It would write the example over those days.
 
 ## Add your tastytrade keys (real-time prices)
 
@@ -99,5 +99,4 @@ The chart needs no internet for the library (it is in `static/vendor/`). Its can
 - `calendar.json`: economic calendar you keep by hand (a HIGH item before 10:30 lowers the suggested size)
 - `kings_call/tasty.py`: the read-only tastytrade price feed (auth, front-month contract, 1-minute candles). `kings_call/feed.py` drives the live/delayed badge.
 - `.env.example`: copy to `.env` and add your two tastytrade values.
-- `kings_call/tradovate.py`: unused placeholder (prices now come from tastytrade).
-- `data/kings_call.db`: your local database (created on first run)
+- `data/kings_call.db`: your local database (created on first run). This is the real journal. It is not in git.

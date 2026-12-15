@@ -7,7 +7,14 @@ from __future__ import annotations
 import pandas as pd
 
 from kings_tower.paths import resolve_home
-from kings_tower.quotes import _prepare, _public_reason, _quote_symbols, _yahoo_bars, active_contract
+from kings_tower.quotes import (
+    _bars_failure,
+    _prepare,
+    _public_reason,
+    _quote_symbols,
+    _yahoo_bars,
+    active_contract,
+)
 from kings_tower import yahoo_feed
 
 
@@ -115,7 +122,7 @@ def bars(home) -> str:
                 return "ok"
             tasty_reason = "empty payload"
         except Exception as exc:
-            tasty_reason = _public_reason(exc)
+            tasty_reason = _bars_failure(exc)
     try:
         rows = _yahoo_bars(spec["yahoo"], "1m", "5d")
     except yahoo_feed.YahooError as exc:

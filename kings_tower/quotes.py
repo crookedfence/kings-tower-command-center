@@ -120,6 +120,13 @@ def _public_reason(exc: BaseException) -> str:
     return type(exc).__name__
 
 
+def _bars_failure(exc: BaseException) -> str:
+    """Why 1-minute bars failed. Names a missing websockets install. Never a token."""
+    if isinstance(exc, ImportError) and "websockets" in str(exc).lower():
+        return "websockets is not installed"
+    return _public_reason(exc)
+
+
 def _number(value):
     if value in (None, "", "NaN"):
         return None
@@ -339,8 +346,8 @@ def _candles(day: str) -> tuple[list[dict], str, str]:
             rows = _rows(_five_minute(frame))
             if rows:
                 return rows, "tastytrade", spec["code"]
-    except Exception:
-        pass
+    except Exception as exc:
+        log.warning("tasty bars: %s", _bars_failure(exc))
     try:
         bars = _yahoo_bars(spec["yahoo"], "1m", "5d")
         if bars:

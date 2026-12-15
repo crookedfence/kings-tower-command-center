@@ -25,7 +25,7 @@ cd ~/kings-tower
 .venv/bin/python -m kings_tower
 ```
 
-Sample record, no password and no internet:
+Sample record, no password and no internet. The sample is a made-up example. Your real journal stays in the King's Call database on this computer:
 
 ```bash
 .venv/bin/python -m kings_tower --demo
