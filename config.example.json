@@ -1,5 +1,5 @@
 {
-  "kings_call_home": "/home/daddy/kings-call-python",
+  "kings_call_home": "~/kings-call-python",
   "lan": {
     "enabled": false,
     "bind": "0.0.0.0",

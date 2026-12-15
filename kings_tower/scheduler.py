@@ -67,14 +67,15 @@ def resolve_call_home() -> Path:
     from kings_tower.paths import read_config, valid_home, vendored_home
 
     configured = read_config().get("kings_call_home")
-    if configured and valid_home(Path(configured)):
-        return Path(configured).expanduser().resolve()
+    if configured:
+        chosen = Path(configured).expanduser()
+        if valid_home(chosen):
+            return chosen.resolve()
     env = os.environ.get("KINGS_CALL_HOME")
-    if env and valid_home(Path(env)):
-        return Path(env).expanduser().resolve()
-    daddy = Path("/home/daddy/kings-call-python")
-    if valid_home(daddy):
-        return daddy.resolve()
+    if env:
+        chosen = Path(env).expanduser()
+        if valid_home(chosen):
+            return chosen.resolve()
     home = Path.home() / "kings-call-python"
     if valid_home(home):
         return home.resolve()

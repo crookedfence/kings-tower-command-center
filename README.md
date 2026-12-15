@@ -33,7 +33,7 @@ Sample record, no password and no internet:
 
 ## Replace the older castle build
 
-If Kings Tower is already at `/home/daddy/kings-tower`:
+If Kings Tower is already in your home folder:
 
 ```bash
 cd ~
@@ -45,7 +45,7 @@ cd kings-tower
 
 Build that zip from a checkout with `python -m kings_tower.pack kings-tower.zip`. It has one top folder, `kings-tower/`. A flat archive spills into the home directory and `cd kings-tower` fails.
 
-That refreshes the program and the menu entry. Your King's Call folder and its `.env` stay at `/home/daddy/kings-call-python`. The installer writes `~/.config/kings-tower/config.json` only when that file is missing.
+That refreshes the program and the menu entry. Your King's Call folder and its `.env` stay at `~/kings-call-python`. The installer writes `~/.config/kings-tower/config.json` only when that file is missing.
 
 ## Background clock
 
