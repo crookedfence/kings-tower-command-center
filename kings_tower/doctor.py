@@ -130,6 +130,8 @@ def bars(home) -> str:
         rows = []
     else:
         yahoo_reason = "ok" if rows else "empty payload"
+    if rows and tasty_reason == "websockets is not installed":
+        return "websockets is not installed; yahoo ok"
     if rows:
         return "ok"
     return f"tastytrade {tasty_reason}; yahoo {yahoo_reason}"
