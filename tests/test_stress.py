@@ -121,6 +121,8 @@ class ClockAndRecordTests(unittest.TestCase):
         self.assertIn("_startFrames", text)
         self.assertIn('setAttribute("playsinline"', text)
         self.assertIn("motionSample", text)
+        self.assertIn("esc(String(plan.direction", text)
+        self.assertIn("esc(quote.label", text)
         self.assertNotIn("Rotate for the full room", text)
         self.assertNotIn("scroll for full room", text.lower())
         css = (ROOT / "web" / "css" / "app.css").read_text(encoding="utf-8")

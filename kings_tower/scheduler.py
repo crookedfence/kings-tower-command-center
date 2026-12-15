@@ -32,6 +32,20 @@ SLOTS = (
     ("open", "10:00", "open"),
     ("grade", "16:30", "grade"),
 )
+_SECRET_MARKERS = ("bearer", "secret", "token", "password", "refresh", ".env")
+
+
+def _public_failure(exc: BaseException) -> str:
+    """One log line. A message that looks like a credential is reduced to the error type."""
+    text = " ".join(str(exc).split())
+    lowered = text.lower()
+    if not text or any(mark in lowered for mark in _SECRET_MARKERS):
+        return type(exc).__name__
+    return f"{type(exc).__name__}: {text[:200]}"
+
+
+def job_failure_line(label: str, exc: BaseException) -> str:
+    return f"{label} failed, will retry: {_public_failure(exc)}"
 
 
 def config_dir() -> Path:
@@ -67,14 +81,15 @@ def resolve_call_home() -> Path:
     from kings_tower.paths import read_config, valid_home, vendored_home
 
     configured = read_config().get("kings_call_home")
-    if configured and valid_home(Path(configured)):
-        return Path(configured).expanduser().resolve()
+    if configured:
+        chosen = Path(configured).expanduser()
+        if valid_home(chosen):
+            return chosen.resolve()
     env = os.environ.get("KINGS_CALL_HOME")
-    if env and valid_home(Path(env)):
-        return Path(env).expanduser().resolve()
-    daddy = Path("/home/daddy/kings-call-python")
-    if valid_home(daddy):
-        return daddy.resolve()
+    if env:
+        chosen = Path(env).expanduser()
+        if valid_home(chosen):
+            return chosen.resolve()
     home = Path.home() / "kings-call-python"
     if valid_home(home):
         return home.resolve()
@@ -420,7 +435,8 @@ def _clock(home: Path) -> None:
                     from kings_tower.notify import desktop_alert
                     desktop_alert("Kings Tower", str(message)[:180])
                 except Exception as exc:
-                    log(f"{key} failed, will retry: {type(exc).__name__}")
+                    label = next((name for hm, name in JOBS if hm == when), key)
+                    log(job_failure_line(label, exc))
         entry = fired_token(day, "entry")
         if trade and _in_window(hm, "09:30", 2) and entry not in done:
             from kings_tower.notify import desktop_alert
@@ -438,7 +454,7 @@ def _sync_lan(home: Path) -> None:
         from kings_tower.lan import sync
         sync(home, demo=False)
     except Exception as exc:
-        log(f"phone link skipped: {type(exc).__name__}")
+        log(f"phone link skipped: {_public_failure(exc)}")
 
 
 def _outcome_alert(home: Path, day: str, done: set) -> None:
@@ -497,7 +513,7 @@ def serve() -> int:
         log("scheduler stopped")
         return 0
     except Exception as exc:
-        log(f"scheduler failed: {type(exc).__name__}: {exc}")
+        log(f"scheduler failed: {_public_failure(exc)}")
         return 1
     finally:
         _heartbeat(home, "stopped")
@@ -509,7 +525,7 @@ def main() -> int:
     try:
         return serve()
     except Exception as exc:
-        log(f"scheduler failed: {type(exc).__name__}: {exc}")
+        log(f"scheduler failed: {_public_failure(exc)}")
         return 1
 
 

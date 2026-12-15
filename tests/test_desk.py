@@ -40,6 +40,10 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(state["heatmap"])
         self.assertTrue(state["stages"])
         self.assertEqual(state["hq"]["name"], "HQ")
+        self.assertIn("example", data.get("_note", "").lower())
+        self.assertLess(len(data["journal"]), 5)
+        self.assertNotIn("2026-11-11", [row["date"] for row in data["journal"]])
+        self.assertFalse((home / "seed" / "kings_call_record.pre-cap2.json").is_file())
 
     def test_missing_folder_does_not_create_a_database(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,20 +1,2 @@
 date,version,basis,call,side,entry,stop,tp1,size_mnq,first_touch,first_touch_time,call_correct,result,pts_per_mnq_net_of_slip,usd_1mnq,usd_sized,app_usd_sized,matches_app,error
-2026-11-11,premarket,replayed on fresh Yahoo bars,ONH,long,28360.25,28208.5,28406.0,3.0,ONH,09:33,1.0,TP1 09:33,53.0,104.5,313.5,313.5,yes,
-2026-11-12,premarket,replayed on fresh Yahoo bars,ONL,short,28063.5,28190.75,28014.0,3.0,ONH,09:40,0.0,stop 09:34,-127.75,-257.0,-771.0,-771.0,yes,
-2026-11-13,premarket,replayed on fresh Yahoo bars,ONH,long,28456.75,28323.75,28607.5,3.0,ONL,09:36,0.0,stop 09:36,-133.5,-268.5,-805.5,-805.5,yes,
-2026-11-16,premarket,replayed on fresh Yahoo bars,ONL,short,27664.25,27831.5,27554.25,2.0,ONL,09:31,1.0,TP1 09:31,113.75,226.0,452.0,452.0,yes,
-2026-11-17,premarket,replayed on fresh Yahoo bars,ONH,long,27369.0,27219.25,27497.75,3.0,ONL,10:31,0.0,stop 10:06,-150.25,-302.0,-906.0,-906.0,yes,
-2026-11-18,premarket,replayed on fresh Yahoo bars,ONL,short,27225.5,27395.0,27093.25,2.0,ONL,09:38,1.0,TP1 09:38,158.25,315.0,630.0,630.0,yes,
-2026-11-19,premarket,replayed on fresh Yahoo bars,ONH,long,27709.25,27528.0,27830.25,2.0,ONH,09:36,1.0,TP1 09:36,163.75,326.0,652.0,652.0,yes,
-2026-11-20,premarket,replayed on fresh Yahoo bars,ONL,short,26230.75,26420.0,26000.25,2.0,ONL,10:24,1.0,TP1 10:24,320.5,639.5,1279.0,1279.0,yes,
-2026-11-23,premarket,replayed on fresh Yahoo bars,ONH,long,26775.0,26505.0,26878.25,1.0,ONH,09:30,1.0,skipped: 9:30 open already past the level,,,,,yes,
-2026-11-24,open,replayed on fresh Yahoo bars,ONL,short,26364.25,26579.75,26142.5,2.0,ONL,10:27,1.0,TP1 10:27,244.75,488.0,976.0,976.0,yes,
-2026-11-25,premarket,replayed on fresh Yahoo bars,ONL,short,25437.75,25654.75,25394.0,2.0,ONL,09:30,1.0,TP1 09:30,14.75,28.0,56.0,56.0,yes,
-2026-11-26,premarket,carried from app record (Yahoo has no bars for this day),ONH,,,,,2.0,,,,time exit 12:59,-19.5,-40.5,-81.0,-81.0,n/a,RuntimeError: regular session not complete for 2026-11-26 (0 bars)
-2026-11-27,premarket,carried from app record (Yahoo has no bars for this day),ONH,,,,,2.0,,,0.0,stop 09:34,-190.5,-382.5,-765.0,-765.0,n/a,IndexError: single positional indexer is out-of-bounds
-2026-11-30,premarket,replayed on fresh Yahoo bars,ONL,short,26918.75,27073.25,26783.0,3.0,ONH,12:53,0.0,stop 12:51,-155.0,-311.5,-934.5,-934.5,yes,
-2026-12-01,premarket,replayed on fresh Yahoo bars,ONL,short,27190.75,27340.25,27037.0,3.0,ONH,09:58,0.0,stop 09:55,-150.0,-301.5,-904.5,-904.5,yes,
-2026-12-02,premarket,replayed on fresh Yahoo bars,ONH,long,27430.5,27295.5,27544.0,3.0,ONH,09:52,1.0,TP1 09:52,160.25,319.0,957.0,957.0,yes,
-2026-12-03,premarket,replayed on fresh Yahoo bars,ONL,short,27302.75,27463.25,27012.25,3.0,ONH,10:57,0.0,stop 09:40,-161.0,-323.5,-970.5,-970.5,yes,
-2026-12-04,premarket,replayed on fresh Yahoo bars,ONL,short,27156.0,27332.25,26931.5,2.0,ONL,10:08,1.0,TP1 10:08,245.5,489.5,979.0,979.0,yes,
-2026-12-07,premarket,replayed on fresh Yahoo bars,ONL,short,26634.0,26797.5,26581.0,3.0,ONL,09:30,1.0,TP1 09:30,17.75,34.0,102.0,102.0,yes,
+2000-01-03,premarket,example,ONL,short,10000,10100,9960,1,ONH,09:40,0,stop 09:40,-5,-5,-5,-5,example,made-up row so the file is not empty

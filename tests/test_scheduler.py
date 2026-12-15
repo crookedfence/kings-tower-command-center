@@ -8,8 +8,10 @@ from zoneinfo import ZoneInfo
 
 from kings_tower.scheduler import (
     SingleScheduler,
+    _public_failure,
     find_kc_auto,
     fired_token,
+    job_failure_line,
     load_fired,
     next_job,
     read_status,
@@ -102,6 +104,84 @@ class SchedulerTests(unittest.TestCase):
         self.assertIn("jobs.grade", text)
         self.assertNotIn("auto_loop", text)
         self.assertNotIn("place_order", text)
+        self.assertNotIn("/home/daddy", text)
+
+    def test_a_failed_job_logs_the_reason_without_a_secret(self):
+        line = job_failure_line("9:20 AM plan", RuntimeError("yahoo download failed"))
+        self.assertIn("9:20 AM plan failed, will retry:", line)
+        self.assertIn("yahoo download failed", line)
+        hidden = _public_failure(RuntimeError("refresh token SECRETVALUE"))
+        self.assertEqual(hidden, "RuntimeError")
+        self.assertNotIn("SECRETVALUE", hidden)
+
+    def test_call_home_prefers_this_user_over_a_fixed_account(self):
+        """Config, then this user's folder. A fixed /home/<name> path must not win."""
+        import kings_tower.paths as paths
+        import kings_tower.scheduler as scheduler
+
+        user_root = Path("/tmp/kt-this-user")
+        user_call = user_root / "kings-call-python"
+        other = Path("/home/daddy/kings-call-python")
+        saved_env = os.environ.get("KINGS_CALL_HOME")
+        saved_config = os.environ.get("KINGS_TOWER_CONFIG")
+        os.environ.pop("KINGS_CALL_HOME", None)
+        os.environ["KINGS_TOWER_CONFIG"] = "/tmp/kt-no-such-config.json"
+        real_valid = paths.valid_home
+        real_home = scheduler.Path.home
+
+        def fake_valid(path):
+            return Path(path) in (user_call, other)
+
+        try:
+            paths.valid_home = fake_valid
+            scheduler.Path.home = classmethod(lambda cls: user_root)
+            found = scheduler.resolve_call_home()
+        finally:
+            paths.valid_home = real_valid
+            scheduler.Path.home = real_home
+            if saved_env is None:
+                os.environ.pop("KINGS_CALL_HOME", None)
+            else:
+                os.environ["KINGS_CALL_HOME"] = saved_env
+            if saved_config is None:
+                os.environ.pop("KINGS_TOWER_CONFIG", None)
+            else:
+                os.environ["KINGS_TOWER_CONFIG"] = saved_config
+        self.assertEqual(found, user_call.resolve())
+
+    def test_call_home_expands_a_tilde_in_config(self):
+        import json
+        import kings_tower.paths as paths
+        import kings_tower.scheduler as scheduler
+
+        user_root = Path("/tmp/kt-tilde-user")
+        user_call = user_root / "kings-call-python"
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / "config.json"
+            cfg.write_text(json.dumps({"kings_call_home": "~/kings-call-python"}), encoding="utf-8")
+            saved = {
+                "KINGS_TOWER_CONFIG": os.environ.get("KINGS_TOWER_CONFIG"),
+                "KINGS_CALL_HOME": os.environ.get("KINGS_CALL_HOME"),
+                "HOME": os.environ.get("HOME"),
+            }
+            os.environ["KINGS_TOWER_CONFIG"] = str(cfg)
+            os.environ.pop("KINGS_CALL_HOME", None)
+            os.environ["HOME"] = str(user_root)
+            real_valid = paths.valid_home
+            real_home = scheduler.Path.home
+            try:
+                paths.valid_home = lambda path: Path(path) == user_call
+                scheduler.Path.home = classmethod(lambda cls: Path("/tmp/kt-not-this-home"))
+                found = scheduler.resolve_call_home()
+            finally:
+                paths.valid_home = real_valid
+                scheduler.Path.home = real_home
+                for key, value in saved.items():
+                    if value is None:
+                        os.environ.pop(key, None)
+                    else:
+                        os.environ[key] = value
+        self.assertEqual(found, user_call.resolve())
 
 
 if __name__ == "__main__":

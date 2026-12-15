@@ -59,6 +59,11 @@ class SafetyTests(unittest.TestCase):
         self.assertIn("def make_plan", text)
         self.assertIn("never places orders", text)
 
+    def test_unused_tradovate_file_is_gone(self):
+        self.assertFalse((ROOT / "vendor" / "kings-call-python" / "kings_call" / "tradovate.py").is_file())
+        for path in (ROOT / "vendor" / "kings-call-python" / "kings_call").glob("*.py"):
+            self.assertNotIn("tradovate", path.read_text(encoding="utf-8").lower(), path.name)
+
 
 if __name__ == "__main__":
     unittest.main()

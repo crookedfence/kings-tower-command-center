@@ -16,6 +16,7 @@ import os
 import secrets
 import socket
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -24,8 +25,40 @@ from kings_tower.paths import package_root, read_config, write_config
 
 DEFAULT_BIND = "0.0.0.0"
 DEFAULT_PORT = 8765
+# New PINs only. A token already saved in config.json is left alone, including a short one.
+PIN_BYTES = 16
+FAIL_LIMIT = 8
+FAIL_WINDOW = 60.0
 _LOCK = threading.Lock()
+_FAIL_GUARD = threading.Lock()
+_FAILS: dict[str, list[float]] = {}
 _STATE: dict = {"httpd": None, "thread": None, "signature": None, "error": ""}
+
+
+def reset_failures() -> None:
+    with _FAIL_GUARD:
+        _FAILS.clear()
+
+
+def _note_failure(ip: str) -> None:
+    now = time.time()
+    with _FAIL_GUARD:
+        recent = [stamp for stamp in _FAILS.get(ip, []) if now - stamp < FAIL_WINDOW]
+        recent.append(now)
+        _FAILS[ip] = recent
+
+
+def _clear_failures(ip: str) -> None:
+    with _FAIL_GUARD:
+        _FAILS.pop(ip, None)
+
+
+def _limited(ip: str) -> bool:
+    now = time.time()
+    with _FAIL_GUARD:
+        recent = [stamp for stamp in _FAILS.get(ip, []) if now - stamp < FAIL_WINDOW]
+        _FAILS[ip] = recent
+        return len(recent) >= FAIL_LIMIT
 
 
 def _lan(data: dict | None = None) -> dict:
@@ -81,7 +114,7 @@ def update(enabled: bool, bind: str, port, home: Path, demo: bool, source_kind: 
     else:
         block["port"] = clean_port(block.get("port", DEFAULT_PORT))
     if block["enabled"] and not block.get("token"):
-        block["token"] = secrets.token_hex(4)
+        block["token"] = secrets.token_hex(PIN_BYTES)
     data["lan"] = block
     write_config(data)
     sync(home, demo=demo, source_kind=source_kind)
@@ -245,11 +278,17 @@ def _handler_class():
             parsed = urlparse(self.path)
             path = unquote(parsed.path)
             if not self._allowed(parsed):
+                ip = self.client_address[0] if self.client_address else ""
+                _note_failure(ip)
+                if _limited(ip):
+                    self._send(429, b'{"ok":false}', "application/json", ["Retry-After: 60"])
+                    return
                 if path == "/":
                     self._send(401, _pin_page().encode("utf-8"), "text/html; charset=utf-8")
                     return
                 self._send(401, b'{"ok":false}', "application/json")
                 return
+            _clear_failures(self.client_address[0] if self.client_address else "")
             if path in ("/api/state", "/api/quotes", "/api/market", "/api/activity", "/api/lan"):
                 self._api(path)
                 return
@@ -350,6 +389,7 @@ def _mime(path: Path) -> str:
         ".webp": "image/webp",
         ".svg": "image/svg+xml",
         ".woff2": "font/woff2",
+        ".webm": "video/webm",
         ".mp4": "video/mp4",
     }.get(path.suffix.lower(), "application/octet-stream")
 

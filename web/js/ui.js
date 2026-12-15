@@ -366,7 +366,7 @@ const KT = {
     const list = document.querySelector(".scanner");
     if (list) {
       const row = document.createElement("li");
-      row.innerHTML = "<time>NOW</time>Price tagged " + touch + ".";
+      row.innerHTML = "<time>NOW</time>Price tagged " + esc(touch) + ".";
       list.prepend(row);
     }
     KT.toast("Price tagged " + touch);

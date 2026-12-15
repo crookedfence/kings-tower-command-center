@@ -6,7 +6,17 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from kings_tower.lan import _handler_class, clean_bind, clean_port, status, update
+from kings_tower.lan import (
+    FAIL_LIMIT,
+    PIN_BYTES,
+    _handler_class,
+    _mime,
+    clean_bind,
+    clean_port,
+    reset_failures,
+    status,
+    update,
+)
 from kings_tower.paths import read_config
 
 
@@ -34,7 +44,8 @@ class LanConfigTests(unittest.TestCase):
         info = update(True, "127.0.0.1", 8765, home, True, "vendored")
         self.addCleanup(_stop)
         self.assertTrue(info["enabled"])
-        self.assertEqual(len(info["pin"]), 8)
+        self.assertEqual(len(info["pin"]), PIN_BYTES * 2)
+        self.assertGreater(len(info["pin"]), 8)
         self.assertIn(info["pin"], info["url"])
         self.assertIn("<svg", info["qr_svg"])
         mode = self.tmp.stat().st_mode & 0o777
@@ -52,6 +63,19 @@ class LanConfigTests(unittest.TestCase):
         self.assertEqual(clean_port(8765), 8765)
         with self.assertRaises(ValueError):
             clean_port(80)
+
+    def test_a_saved_short_pin_is_kept(self):
+        from kings_tower.paths import write_config
+        write_config({
+            "lan": {"enabled": False, "token": "ab12cd34", "bind": "127.0.0.1", "port": 8765},
+        })
+        home = Path(__file__).resolve().parent.parent / "vendor" / "kings-call-python"
+        info = update(True, "127.0.0.1", 8765, home, True, "vendored")
+        self.addCleanup(_stop)
+        self.assertEqual(info["pin"], "ab12cd34")
+
+    def test_webm_is_served_as_video(self):
+        self.assertEqual(_mime(Path("art/robot/call-loop.webm")), "video/webm")
 
 
 def _stop():
@@ -71,6 +95,7 @@ class LanServerTests(unittest.TestCase):
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
         self.thread.start()
         self.port = self.httpd.server_address[1]
+        reset_failures()
 
     def tearDown(self):
         self.httpd.shutdown()
@@ -105,6 +130,16 @@ class LanServerTests(unittest.TestCase):
             self.fail("write should be refused")
         except urllib.error.HTTPError as exc:
             self.assertEqual(exc.code, 405)
+
+    def test_wrong_pins_slow_down_and_the_real_pin_still_opens(self):
+        for _ in range(FAIL_LIMIT - 1):
+            code, _body = self._get("/api/state", "wrong-pin")
+            self.assertEqual(code, 401)
+        code, _body = self._get("/api/state", "wrong-pin")
+        self.assertEqual(code, 429)
+        code, body = self._get("/api/state", "ab12cd34")
+        self.assertEqual(code, 200)
+        self.assertTrue(json.loads(body).get("ok"))
 
 
 if __name__ == "__main__":

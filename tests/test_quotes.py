@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import unittest
 from pathlib import Path
 
@@ -202,6 +203,43 @@ class QuoteFeedTests(unittest.TestCase):
         self.assertEqual(quotes._status({"source": "tastytrade", "fresh": False}, "offline"), "DELAYED")
         self.assertEqual(quotes._status({"source": "yahoo"}, "yahoo"), "DELAYED")
         self.assertEqual(quotes._status({"source": "offline"}, "offline"), "OFFLINE")
+
+    def test_missing_websockets_is_named(self):
+        self.assertEqual(
+            quotes._bars_failure(ImportError("No module named 'websockets'")),
+            "websockets is not installed",
+        )
+        self.assertEqual(quotes._bars_failure(ImportError("No module named 'pandas'")), "ImportError")
+
+    def test_doctor_names_missing_websockets_when_yahoo_still_has_bars(self):
+        from kings_tower import doctor
+
+        home = Path(__file__).resolve().parent.parent / "vendor" / "kings-call-python"
+        if str(home) not in sys.path:
+            sys.path.insert(0, str(home))
+        from kings_call import tasty
+        saved_enabled = tasty.enabled
+        saved_bars = tasty.bars_1m
+        saved_yahoo = doctor._yahoo_bars
+
+        def missing(*_args, **_kwargs):
+            raise ImportError("No module named 'websockets'")
+
+        tasty.enabled = lambda: True
+        tasty.bars_1m = missing
+        doctor._yahoo_bars = lambda *_args, **_kwargs: [{"c": 1}]
+        try:
+            self.assertEqual(doctor.bars(home), "websockets is not installed; yahoo ok")
+        finally:
+            tasty.enabled = saved_enabled
+            tasty.bars_1m = saved_bars
+            doctor._yahoo_bars = saved_yahoo
+        root = Path(__file__).resolve().parent.parent
+        requirements = (root / "requirements.txt").read_text(encoding="utf-8")
+        project = (root / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn("websockets==", requirements)
+        self.assertIn("websockets==", project)
+        self.assertIn("segno==", project)
 
 
 if __name__ == "__main__":
